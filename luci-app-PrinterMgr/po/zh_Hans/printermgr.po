@@ -15,10 +15,20 @@ msgid "Printer Manager"
 msgstr "打印机管理"
 
 msgid "Printer Manager is used to manage the CUPS printing service and Samba printing/sharing service."
-msgstr "PrinterMgr 用于管理 CUPS 打印服务和 Samba 打印/共享服务。"
+msgstr "打印机管理用于配置 CUPS 打印服务和 Samba 打印/共享服务。"
 
-msgid "CUPS - Global Settings"
-msgstr "CUPS 全局设置"
+msgid "CUPS Settings"
+msgstr "CUPS 设置"
+
+msgid "Samba Settings"
+msgstr "Samba 设置"
+
+msgid "Status"
+msgstr "状态"
+
+# ---------- CUPS ----------
+msgid "Basic Settings"
+msgstr "基本设置"
 
 msgid "Enable CUPS"
 msgstr "启用 CUPS"
@@ -28,3 +38,530 @@ msgstr "WEB 管理端口"
 
 msgid "You can set any unused port. It does not affect the internal operation of CUPS."
 msgstr "可以设置为任意未占用端口，不影响 CUPS 的内部运行。"
+
+msgid "Listen Address"
+msgstr "监听地址"
+
+msgid "The address and port that CUPS listens on. Use *:631 to listen on all interfaces, or localhost:631 for local only."
+msgstr "CUPS 监听的地址和端口。使用 *:631 监听所有网络接口，或 localhost:631 仅本地访问。"
+
+msgid "Enable Browsing"
+msgstr "启用网络发现"
+
+msgid "Enable network printer discovery via CUPS browsing protocol."
+msgstr "启用 CUPS 网络打印机发现协议，允许自动发现共享打印机。"
+
+msgid "Default Auth Type"
+msgstr "默认认证方式"
+
+msgid "The default authentication type for CUPS. Basic uses username/password authentication."
+msgstr "CUPS 默认认证方式。Basic 为用户名/密码认证，Digest 为加密摘要认证。"
+
+msgid "Basic"
+msgstr "Basic (基本)"
+
+msgid "Digest"
+msgstr "Digest (摘要)"
+
+msgid "Negotiate"
+msgstr "Negotiate (协商)"
+
+msgid "Server Performance"
+msgstr "服务性能"
+
+msgid "Max Clients"
+msgstr "最大客户端数"
+
+msgid "Maximum number of simultaneous client connections. Recommended: 100."
+msgstr "最大并发客户端连接数。建议值：100。"
+
+msgid "Timeout"
+msgstr "连接超时"
+
+msgid "Client connection timeout in seconds. Connections idle longer than this will be closed."
+msgstr "客户端连接超时时间（秒）。超过此时间的空闲连接将被关闭。"
+
+msgid "Keep Alive"
+msgstr "启用长连接"
+
+msgid "Enable HTTP keep-alive to reuse connections for multiple requests, reducing overhead."
+msgstr "启用 HTTP 长连接以复用连接处理多个请求，减少连接建立开销。"
+
+msgid "Max Keep Alive Requests"
+msgstr "最大长连接请求数"
+
+msgid "Maximum number of requests per keep-alive connection. Set to 0 for unlimited."
+msgstr "每个长连接允许的最大请求数。设为 0 表示无限制。"
+
+msgid "RIP Cache"
+msgstr "光栅缓存大小"
+
+msgid "Raster Image Processor cache size. Use 'm' for MB, e.g. 128m. Larger cache improves raster rendering performance."
+msgstr "光栅图像处理器缓存大小。使用 m 表示 MB，如 128m。增大缓存可提升光栅渲染性能。"
+
+msgid "Filter Limit"
+msgstr "过滤器并发数"
+
+msgid "Maximum number of concurrent filter processes. Filters convert print jobs to printer-ready formats."
+msgstr "最大并发过滤器进程数。过滤器负责将打印作业转换为打印机可识别的格式。"
+
+msgid "Job Management"
+msgstr "作业管理"
+
+msgid "Max Jobs"
+msgstr "最大排队作业数"
+
+msgid "Maximum number of queued print jobs. Older jobs will be removed when this limit is exceeded."
+msgstr "最大排队打印作业数。超出此限制时，最早的作业将被自动移除。"
+
+msgid "Job Retry"
+msgstr "作业重试次数"
+
+msgid "Number of times to retry a failed print job before giving up."
+msgstr "打印作业失败后的重试次数，超过后放弃该作业。"
+
+msgid "Job Retry Interval"
+msgstr "重试间隔"
+
+msgid "Interval in seconds between job retry attempts."
+msgstr "作业重试之间的等待间隔（秒）。"
+
+msgid "Preserve Job Files"
+msgstr "保留作业文件"
+
+msgid "Keep print job files on disk after the job completes. Disable to automatically clean up finished jobs."
+msgstr "作业完成后在磁盘上保留打印文件。关闭后会自动清理已完成作业的文件。"
+
+msgid "Logging Settings"
+msgstr "日志设置"
+
+msgid "Log Level"
+msgstr "日志级别"
+
+msgid "Log verbosity level. 'info' is recommended for normal operation. Use 'debug' only for troubleshooting."
+msgstr "日志详细级别。正常运行时建议使用 info，debug 仅用于故障排查。"
+
+msgid "Debug"
+msgstr "debug (调试)"
+
+msgid "Info"
+msgstr "info (信息)"
+
+msgid "Warn"
+msgstr "warn (警告)"
+
+msgid "Error"
+msgstr "error (错误)"
+
+msgid "None"
+msgstr "none (关闭)"
+
+msgid "Access Log"
+msgstr "访问日志路径"
+
+msgid "Path to the access log file. Records all HTTP requests to the CUPS server."
+msgstr "访问日志文件路径。记录所有对 CUPS 服务器的 HTTP 请求。"
+
+msgid "Error Log"
+msgstr "错误日志路径"
+
+msgid "Path to the error log file. Records server errors and important operational messages."
+msgstr "错误日志文件路径。记录服务器错误和重要运行信息。"
+
+msgid "Page Log"
+msgstr "页面日志路径"
+
+msgid "Path to the page log file. Records every printed page for accounting purposes."
+msgstr "页面日志文件路径。记录每一页打印输出，用于打印量统计。"
+
+msgid "Max Log Size"
+msgstr "日志最大大小"
+
+msgid "Maximum log file size in KB. Logs are rotated when this size is reached."
+msgstr "日志文件最大大小（KB）。达到此大小时日志将自动轮转。"
+
+msgid "Access Control"
+msgstr "访问控制"
+
+msgid "Allowed Network"
+msgstr "允许的网段"
+
+msgid "Network range allowed to access CUPS web interface and submit print jobs. Format: 192.168.1.0/24. Leave empty to allow local only."
+msgstr "允许访问 CUPS WEB 界面和提交打印作业的网段。格式：192.168.1.0/24。留空则仅允许本地访问。"
+
+msgid "e.g. 192.168.1.0/24"
+msgstr "例如 192.168.1.0/24"
+
+msgid "Share Printers"
+msgstr "共享打印机"
+
+msgid "Allow network clients to discover and print to shared printers. Disable to restrict printing to localhost only."
+msgstr "允许网络客户端发现并打印到共享打印机。关闭则仅允许本机打印。"
+
+# ---------- Samba4 ----------
+msgid "Samba Printer & Share Settings"
+msgstr "Samba 打印机与共享设置"
+
+msgid "Manage Samba network shares, printer sharing, and Windows printer driver download support."
+msgstr "管理 Samba 网络共享、打印机共享以及 Windows 打印机驱动下载。"
+
+msgid "General Settings"
+msgstr "通用设置"
+
+msgid "Workgroup"
+msgstr "工作组"
+
+msgid "The Windows workgroup or NT domain name. Must match the workgroup of your Windows clients."
+msgstr "Windows 工作组或 NT 域名。必须与 Windows 客户端的工作组名称一致。"
+
+msgid "Description"
+msgstr "服务器描述"
+
+msgid "Server description string shown in Windows network neighborhood."
+msgstr "在 Windows 网上邻居中显示的服务器描述信息。"
+
+msgid "Character Set"
+msgstr "字符集"
+
+msgid "Character encoding used internally by Samba. UTF-8 is recommended for multi-language environments."
+msgstr "Samba 内部使用的字符编码。多语言环境建议使用 UTF-8。"
+
+msgid "Enable extra Tuning"
+msgstr "启用额外性能调优"
+
+msgid "Enable community-driven tuning parameters that may improve write speeds and WiFi operation. Not recommended if multiple clients write to the same files simultaneously."
+msgstr "启用社区优化的性能调优参数，可提升写入速度和 WiFi 表现。多客户端同时写入同一文件时不建议启用。"
+
+msgid "Force synchronous I/O"
+msgstr "强制同步 I/O"
+
+msgid "On lower-end devices, forcing synchronous I/O instead of the default asynchronous may increase speeds."
+msgstr "在低端设备上，强制使用同步 I/O 而非默认的异步 I/O 可能会提升速度。"
+
+msgid "Enable macOS compatible shares"
+msgstr "启用 macOS 兼容共享"
+
+msgid "Enables Apple's AAPL extension globally and adds macOS compatibility options to all shares."
+msgstr "全局启用 Apple AAPL 扩展，并为所有共享添加 macOS 兼容选项。"
+
+msgid "Allow legacy (insecure) protocols"
+msgstr "允许旧版（不安全）协议"
+
+msgid "Allow legacy SMBv1/Lanman connections for older devices without SMBv2.1/3 support."
+msgstr "允许旧版 SMBv1/Lanman 连接，用于不支持 SMBv2.1/3 的老旧设备。"
+
+msgid "Printer Spool Share [printers]"
+msgstr "打印机假脱机共享 [printers]"
+
+msgid "Windows clients send print jobs to this share. Samba spools them before passing to CUPS."
+msgstr "Windows 客户端将打印作业发送到此共享。Samba 在将作业传递给 CUPS 之前先进行假脱机缓存。"
+
+msgid "Spool Directory"
+msgstr "假脱机目录"
+
+msgid "Path where Samba temporarily stores print jobs before processing. Must be writable by the samba user."
+msgstr "Samba 在打印前临时存储打印作业的路径。必须对 Samba 用户可写。"
+
+msgid "Browseable"
+msgstr "可浏览"
+
+msgid "Whether the spool share appears in network browse lists. Usually set to No for printer spools."
+msgstr "假脱机共享是否显示在网络浏览列表中。打印机假脱机通常设置为否。"
+
+msgid "Allow Guests"
+msgstr "允许来宾访问"
+
+msgid "Allow guest access to the printer spool without authentication. Disable for security in most setups."
+msgstr "允许无认证的来宾访问打印机假脱机。出于安全考虑，大多数场景建议关闭。"
+
+msgid "Create Mask"
+msgstr "创建权限掩码"
+
+msgid "File permission mask for spool files created by Samba. 0700 restricts access to the owner only."
+msgstr "Samba 创建的假脱机文件的权限掩码。0700 表示仅文件所有者可访问。"
+
+msgid "Printer Drivers Share [print$]"
+msgstr "打印机驱动共享 [print$]"
+
+msgid "Windows clients download printer drivers from this share. Required for Point and Print driver deployment."
+msgstr "Windows 客户端从此共享下载打印机驱动。是 Point and Print 驱动部署的必要条件。"
+
+msgid "Drivers Directory"
+msgstr "驱动程序目录"
+
+msgid "Path where Windows printer drivers are stored for client download. Must exist and contain driver files for automatic deployment."
+msgstr "存放 Windows 打印机驱动供客户端下载的路径。需预先存在并包含驱动文件方可实现自动部署。"
+
+msgid "Whether the drivers share appears in network browse lists. Enable so clients can discover it."
+msgstr "驱动共享是否显示在网络浏览列表中。建议启用以便客户端发现。"
+
+msgid "Read Only"
+msgstr "只读"
+
+msgid "Set to Yes if drivers are pre-installed and should not be modified by clients. Set to No to allow remote driver uploads by admin users."
+msgstr "如驱动已预装且不允许客户端修改，设为是。设为否则允许管理员用户远程上传驱动。"
+
+msgid "Write List"
+msgstr "写入列表"
+
+msgid "Users or groups allowed to upload/modify printer drivers remotely. Format: 'root @lpadmin'. Requires Read Only set to No for the listed users to have write access."
+msgstr "允许远程上传/修改打印机驱动的用户或组。格式：'root @lpadmin'。需将只读设为否，列表中的用户才具有写入权限。"
+
+msgid "Shared Directories"
+msgstr "共享目录"
+
+msgid "Add directories to share over the network. Each directory refers to a folder on a mounted device."
+msgstr "添加通过网络共享的目录。每个目录指向已挂载设备上的一个文件夹。"
+
+msgid "Share Name"
+msgstr "共享名称"
+
+msgid "Directory Path"
+msgstr "目录路径"
+
+msgid "Force Root"
+msgstr "强制 Root 权限"
+
+msgid "Allowed Users"
+msgstr "允许的用户"
+
+msgid "Guests Only"
+msgstr "仅来宾"
+
+msgid "Inherit Owner"
+msgstr "继承所有者"
+
+msgid "Directory Mask"
+msgstr "目录权限掩码"
+
+msgid "VFS Objects"
+msgstr "VFS 对象"
+
+msgid "Apple Time Machine Share"
+msgstr "Apple 时间机器备份"
+
+msgid "Time Machine Size (GB)"
+msgstr "Time Machine 大小 (GB)"
+
+# ---------- CUPS-PDF ----------
+msgid "PDF Settings"
+msgstr "PDF 设置"
+
+msgid "CUPS-PDF Settings"
+msgstr "CUPS-PDF 设置"
+
+msgid "CUPS-PDF is a virtual printer backend that converts print jobs to PDF files via GhostScript."
+msgstr "CUPS-PDF 是一个虚拟打印机后端，通过 GhostScript 将打印作业转换为 PDF 文件。"
+
+msgid "Path Settings"
+msgstr "路径设置"
+
+msgid "Output Directory"
+msgstr "输出目录"
+
+msgid "Output directory for PDF files. <code>${HOME}</code> expands to the user home, <code>${USER}</code> expands to the username."
+msgstr "PDF 文件输出目录。<code>${HOME}</code> 展开为用户主目录，<code>${USER}</code> 展开为用户名。"
+
+msgid "Anonymous Directory"
+msgstr "匿名目录"
+
+msgid "Absolute path for anonymously created PDF files. Ignored if anonymous access is disabled."
+msgstr "匿名创建的 PDF 文件绝对路径。禁用匿名访问时此项无效。"
+
+msgid "Spool Directory"
+msgstr "假脱机目录"
+
+msgid "CUPS-PDF internal spool directory for temporary data during PDF generation."
+msgstr "CUPS-PDF 内部假脱机目录，用于 PDF 生成过程中的临时数据。"
+
+msgid "Filename Settings"
+msgstr "文件命名设置"
+
+msgid "Truncate Length"
+msgstr "截断长度"
+
+msgid "Truncate long filenames to this many characters (minimum 8). Affects only the filename, not the full path."
+msgstr "将长文件名截断为指定字符数（最小 8）。仅影响文件名，不影响完整路径。"
+
+msgid "Cut Extensions"
+msgstr "去除扩展名"
+
+msgid "Remove file extensions before appending .pdf. Set to -1 to disable. Recommended: -1 for pure UNIX, 3 for mixed environments."
+msgstr "在追加 .pdf 前去除文件扩展名。设为 -1 禁用。建议值：纯 UNIX 环境 -1，混合环境 3。"
+
+msgid "Job ID Label"
+msgstr "作业 ID 标记"
+
+msgid "Label all jobs with a unique ID to avoid overwriting files with identical names."
+msgstr "为所有作业添加唯一 ID 标记，避免同名文件被覆盖。"
+
+msgid "Label untitled documents only"
+msgstr "仅为无标题文档标记"
+
+msgid "Label all: prefix 'job_#'"
+msgstr "标记全部：前缀 'job_#'"
+
+msgid "Label all: suffix '-job_#'"
+msgstr "标记全部：后缀 '-job_#'"
+
+msgid "Title Source"
+msgstr "标题来源"
+
+msgid "Where to look first for a title when creating the output filename."
+msgstr "创建输出文件名时优先从何处获取标题。"
+
+msgid "Prefer PS file %Title"
+msgstr "优先使用 PS 文件标题"
+
+msgid "Prefer commandline title"
+msgstr "优先使用命令行标题"
+
+msgid "User Settings"
+msgstr "用户设置"
+
+msgid "Anonymous User"
+msgstr "匿名用户"
+
+msgid "Username for anonymous PDF creation. Set empty to disable anonymous printing."
+msgstr "用于匿名 PDF 创建的用户名。设为空则禁用匿名打印。"
+
+msgid "Lower Case Check"
+msgstr "小写检查"
+
+msgid "Check user names against lower-case variants (needed for some Windows clients). Can cause mis-identification if user names differ only in case."
+msgstr "同时检查用户名的全小写变体（部分 Windows 客户端需要）。如果用户名仅大小写不同可能导致误识别。"
+
+msgid "Exact match only"
+msgstr "仅精确匹配"
+
+msgid "Check lower case too"
+msgstr "同时检查小写"
+
+msgid "User Prefix"
+msgstr "用户前缀"
+
+msgid "Domain prefix prepended to user names in some Active Directory environments."
+msgstr "部分 AD 环境中添加在用户名前的域前缀。"
+
+msgid "Include Prefix in Dir"
+msgstr "目录包含前缀"
+
+msgid "Whether to include the domain prefix in output directory names (if not using <code>${HOME}</code>)."
+msgstr "是否在输出目录名中包含域前缀（不使用 <code>${HOME}</code> 时生效）。"
+
+msgid "Do not include"
+msgstr "不包含"
+
+msgid "Include"
+msgstr "包含"
+
+msgid "Remove Prefix"
+msgstr "去除前缀"
+
+msgid "Strip this prefix from usernames before using in directory paths. Useful for domain-prefixed user names."
+msgstr "在目录路径中使用用户名前剥离此前缀。适用于带域前缀的用户名。"
+
+msgid "Security Settings"
+msgstr "安全设置"
+
+msgid "Anonymous UMASK"
+msgstr "匿名 UMASK"
+
+msgid "umask for anonymous output files. These are INVERSE permissions (0000 = full access)."
+msgstr "匿名输出文件的 umask。此值为反向权限（0000 = 完全开放）。"
+
+msgid "User UMASK"
+msgstr "用户 UMASK"
+
+msgid "umask for user output files. Default 0077 restricts access to owner only. Changing may introduce security leaks."
+msgstr "用户输出文件的 umask。默认 0077 仅允许所有者访问。修改可能导致安全隐患。"
+
+msgid "Group"
+msgstr "运行组"
+
+msgid "System group cups-pdf runs as. Also the GID for created directories and log files."
+msgstr "cups-pdf 运行时的系统组。创建的目录和日志文件的 GID 也使用此值。"
+
+msgid "Allow Unsafe Options"
+msgstr "允许不安全选项"
+
+msgid "Allow users to override any option including those posing SEVERE SECURITY RISKS. Enable only if you fully understand the implications."
+msgstr "允许用户覆盖任何选项，包括存在严重安全风险的选项。仅在完全理解影响时启用。"
+
+msgid "Logging Settings"
+msgstr "日志设置"
+
+msgid "Log Directory"
+msgstr "日志目录"
+
+msgid "CUPS-PDF log directory. Set empty to disable all logging."
+msgstr "CUPS-PDF 日志目录。设为空则禁用全部日志。"
+
+msgid "Log Type"
+msgstr "日志类型"
+
+msgid "Logging verbosity. Combined by adding values: 1=Errors, 2=Status, 4=Debug. Example: 3 = Errors + Status."
+msgstr "日志详细度。通过相加组合：1=错误，2=状态，4=调试。例如：3 = 错误 + 状态。"
+
+msgid "Off"
+msgstr "关闭"
+
+msgid "Errors only"
+msgstr "仅错误"
+
+msgid "Status only"
+msgstr "仅状态"
+
+msgid "Errors + Status"
+msgstr "错误 + 状态"
+
+msgid "Full (Errors+Status+Debug)"
+msgstr "全部（错误+状态+调试）"
+
+msgid "PDF Conversion Settings"
+msgstr "PDF 转换设置"
+
+msgid "GhostScript Binary"
+msgstr "GhostScript 路径"
+
+msgid "Full path to the GhostScript (gs) binary."
+msgstr "GhostScript (gs) 二进制文件的完整路径。"
+
+msgid "GhostScript Temp Dir"
+msgstr "GS 临时目录"
+
+msgid "Temporary directory for GhostScript operation. Must be user-writable."
+msgstr "GhostScript 运行时的临时目录。必须对所有用户可写。"
+
+msgid "GhostScript Call"
+msgstr "GS 调用命令"
+
+msgid "Command line template for calling GhostScript. <code>%s</code> placeholders are: GS binary, PDF version, output file, input file."
+msgstr "调用 GhostScript 的命令行模板。<code>%s</code> 占位符依次为：GS 路径、PDF 版本、输出文件、输入文件。"
+
+msgid "PDF Version"
+msgstr "PDF 版本"
+
+msgid "PDF specification version for generated files."
+msgstr "生成的 PDF 文件所遵循的 PDF 规范版本。"
+
+msgid "Post-Processing Script"
+msgstr "后处理脚本"
+
+msgid "Script called after PDF creation. Passed arguments: PDF filename, username, and raw username. Runs with user privileges. Leave empty for none."
+msgstr "PDF 创建后调用的脚本。传入参数：PDF 文件名、用户名、原始用户名。以用户权限运行。留空则不启用。"
+
+msgid "Experimental Settings"
+msgstr "实验性设置"
+
+msgid "Decode Hex Strings"
+msgstr "解码 HEX 字符串"
+
+msgid "Try to decode hex strings in document titles for internationalized filenames."
+msgstr "尝试解码文档标题中的 HEX 字符串，支持国际化文件名。"
+
+msgid "Fix Newlines"
+msgstr "修复换行符"
+
+msgid "Try to fix various unusual line delimiters. Useful for non-Linux-generated files."
+msgstr "尝试修复各种异常行分隔符。对非 Linux 生成的文件较有用。"

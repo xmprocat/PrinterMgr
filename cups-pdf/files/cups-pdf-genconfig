@@ -1,0 +1,52 @@
+#!/bin/sh
+# Generate /etc/cups/cups-pdf.conf from UCI config /etc/config/cups-pdf
+
+CONF="/etc/cups/cups-pdf.conf"
+PREFIX="cups-pdf.cups-pdf"
+
+get_uci() {
+	uci -q get "${PREFIX}.${1}" 2>/dev/null
+}
+
+cat > "$CONF" <<-CONFEOF
+# cups-pdf.conf -- generated from UCI by luci-app-PrinterMgr
+
+### Path Settings
+Out $(get_uci out)
+AnonDirName $(get_uci anon_dir_name)
+Spool $(get_uci spool)
+
+### Filename Settings
+Truncate $(get_uci truncate)
+Cut $(get_uci cut)
+Label $(get_uci label)
+TitlePref $(get_uci title_pref)
+
+### User Settings
+AnonUser $(get_uci anon_user)
+LowerCase $(get_uci lower_case)
+UserPrefix $(get_uci user_prefix)
+DirPrefix $(get_uci dir_prefix)
+RemovePrefix $(get_uci remove_prefix)
+
+### Security Settings
+AnonUMask $(get_uci anon_umask)
+UserUMask $(get_uci user_umask)
+Grp $(get_uci grp)
+AllowUnsafeOptions $(get_uci allow_unsafe_options)
+
+### Log Settings
+Log $(get_uci log)
+LogType $(get_uci log_type)
+
+### PDF Conversion Settings
+GhostScript $(get_uci ghost_script)
+GSTmp $(get_uci gs_tmp)
+GSCall $(get_uci gs_call)
+PDFVer $(get_uci pdf_ver)
+PostProcessing $(get_uci post_processing)
+
+### Experimental Settings
+DecodeHexStrings $(get_uci decode_hex_strings)
+FixNewlines $(get_uci fix_newlines)
+CONFEOF
