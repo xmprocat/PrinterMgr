@@ -28,10 +28,10 @@ PKG_BUILD_DEPENDS:=cups
 PKG_LICENSE:=GPL-2.0
 PKG_CPE_ID:=cpe:/a:hp:linux_imaging_and_printing_project
 
-include $(INCLUDE_DIR)/package.mk
-
 # The upstream tarball unpacks into hplip-<version>, not <pkgname>-<version>.
 PKG_BUILD_DIR:=$(BUILD_DIR)/hplip-$(PKG_VERSION)
+
+include $(INCLUDE_DIR)/package.mk
 
 define Package/hplip-printer
   SECTION:=utils
