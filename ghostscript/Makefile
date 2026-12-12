@@ -39,7 +39,6 @@ CONFIGURE_ARGS += \
 	--disable-dbus \
 	--disable-cups \
 	--disable-openjpeg \
-	--without-jbig2dec \
 	--without-libtiff \
 	--without-ijs \
 	--without-libpaper \
