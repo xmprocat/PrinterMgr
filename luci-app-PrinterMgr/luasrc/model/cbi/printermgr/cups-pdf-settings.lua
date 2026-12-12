@@ -181,8 +181,8 @@ o = s_conv:option(Value, "gs_tmp",
     translate("GhostScript Temp Dir"),
     translate("Temporary directory for GhostScript operation. Must be user-writable.")
 )
-o.placeholder = "/var/tmp"
-o.default = "/var/tmp"
+o.placeholder = "/tmp"
+o.default = "/tmp"
 
 o = s_conv:option(Value, "gs_call",
     translate("GhostScript Call"),
