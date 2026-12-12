@@ -1,0 +1,18 @@
+%!PS-Adobe-3.0
+%%Title: CUPS Test Page
+%%Pages: 1
+%%BoundingBox: 0 0 612 792
+%%EndComments
+%%Page: 1 1
+/Helvetica-Bold findfont 28 scalefont setfont
+72 720 moveto (CUPS Test Page) show
+/Helvetica findfont 12 scalefont setfont
+72 690 moveto (This is a test page printed from the CUPS web interface.) show
+72 670 moveto (Printer Manager) show
+0.5 setgray
+72 600 moveto 468 0 rlineto 0 120 rlineto -468 0 rlineto closepath fill
+0 setgray
+/Helvetica-Bold findfont 18 scalefont setfont
+100 650 moveto (CUPS-PDF / Printer Test) show
+showpage
+%%EOF

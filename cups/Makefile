@@ -218,6 +218,9 @@ define Package/cups-printermgr/install
 		$(1)/usr/share/cups/templates/
 	$(INSTALL_DIR) $(1)/usr/share/cups/templates/zh_CN
 	$(CP) ./files/templates/zh_CN/* $(1)/usr/share/cups/templates/zh_CN/
+
+	$(INSTALL_DIR) $(1)/usr/share/cups/data
+	$(INSTALL_DATA) ./files/data/testprint $(1)/usr/share/cups/data/
 	$(INSTALL_DIR) $(1)/usr/share/cups/mime
 	$(CP) $(PKG_INSTALL_DIR)/usr/share/cups/mime/* $(1)/usr/share/cups/mime/
 	### Do install docs: cups web interface relies on them
