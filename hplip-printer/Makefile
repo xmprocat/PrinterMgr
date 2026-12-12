@@ -48,6 +48,9 @@ define Package/hplip-printer/description
   CUPS USB printer sharing.
 endef
 
+define Build/Configure
+endef
+
 define Build/Compile
 	touch $(PKG_BUILD_DIR)/prnt/hpps/config.h
 	$(TARGET_CC) $(TARGET_CFLAGS) $(TARGET_CPPFLAGS) -D_GNU_SOURCE \
