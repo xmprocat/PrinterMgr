@@ -216,6 +216,8 @@ define Package/cups-printermgr/install
 	$(INSTALL_DIR) $(1)/usr/share/cups/templates
 	$(CP) $(PKG_INSTALL_DIR)/usr/share/cups/templates/*.tmpl \
 		$(1)/usr/share/cups/templates/
+	$(INSTALL_DIR) $(1)/usr/share/cups/templates/zh_CN
+	$(CP) ./files/templates/zh_CN/* $(1)/usr/share/cups/templates/zh_CN/
 	$(INSTALL_DIR) $(1)/usr/share/cups/mime
 	$(CP) $(PKG_INSTALL_DIR)/usr/share/cups/mime/* $(1)/usr/share/cups/mime/
 	### Do install docs: cups web interface relies on them
@@ -228,6 +230,20 @@ define Package/cups-printermgr/install
 		$(1)/usr/share/doc/cups/
 	$(CP) $(PKG_INSTALL_DIR)/usr/share/doc/cups/images \
 		$(1)/usr/share/doc/cups/
+	# web UI resources: help pages, icon and robots.txt
+	$(CP) $(PKG_INSTALL_DIR)/usr/share/doc/cups/help \
+		$(1)/usr/share/doc/cups/
+	$(CP) $(PKG_INSTALL_DIR)/usr/share/doc/cups/apple-touch-icon.png \
+		$(1)/usr/share/doc/cups/
+	$(CP) $(PKG_INSTALL_DIR)/usr/share/doc/cups/robots.txt \
+		$(1)/usr/share/doc/cups/
+	$(INSTALL_DIR) $(1)/usr/share/doc/cups/zh_CN
+	$(CP) ./files/doc/zh_CN/index.html \
+		$(1)/usr/share/doc/cups/zh_CN/
+	if [ -d $(PKG_INSTALL_DIR)/usr/share/cups/locale ]; then \
+		$(CP) $(PKG_INSTALL_DIR)/usr/share/cups/locale \
+			$(1)/usr/share/cups/; \
+	fi
 	$(INSTALL_DIR) $(1)/usr/sbin
 	# overwrite default config with our own
 	$(CP) ./files/etc/cups/* $(1)/etc/cups/

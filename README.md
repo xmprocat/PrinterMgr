@@ -80,6 +80,9 @@ the `hpps` CUPS filter for the HP LaserJet Pro M402/M403 series.
 
 Print jobs follow this chain: `client -> cupsd -> pstops -> hpps -> usb backend -> printer`.
 
+The CUPS web interface is available in Simplified Chinese when the browser
+requests `zh-CN` (templates are installed in `/usr/share/cups/templates/zh_CN`).
+
 ## License
 
 - CUPS: Apache 2.0 / GPL v2 (Apple Inc.)
@@ -136,6 +139,8 @@ Print jobs follow this chain: `client -> cupsd -> pstops -> hpps -> usb backend 
 4. 其他设备通过 IPP 共享打印：`http://<路由器IP>:631/printers/USB`。Windows 客户端建议使用 HP Universal PostScript 驱动（或对应 HP LaserJet PostScript 驱动）。
 
 打印任务处理链路：`客户端 → cupsd → pstops → hpps → usb backend → 打印机`。
+
+浏览器语言为中文时，CUPS Web 界面会自动切换为简体中文（模板位于 `/usr/share/cups/templates/zh_CN`）。
 
 ### 注意
 
