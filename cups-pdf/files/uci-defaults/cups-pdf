@@ -1,0 +1,40 @@
+#!/bin/sh
+# cups-pdf runtime initialization: lp user/group, UCI defaults, cups-pdf.conf
+
+grep -q '^lp:' /etc/group || echo 'lp:x:7:' >> /etc/group
+grep -q '^lp:' /etc/passwd || echo 'lp:x:7:7:lp:/var/spool/lpd:/bin/false' >> /etc/passwd
+
+if ! uci -q get cups-pdf.cups-pdf >/dev/null; then
+	uci -q batch <<-'EOF'
+	set cups-pdf.cups-pdf=cups-pdf
+	set cups-pdf.cups-pdf.out='/var/spool/cups-pdf/${USER}'
+	set cups-pdf.cups-pdf.anon_dir_name='/var/spool/cups-pdf/ANONYMOUS'
+	set cups-pdf.cups-pdf.spool='/var/spool/cups-pdf/SPOOL'
+	set cups-pdf.cups-pdf.truncate='64'
+	set cups-pdf.cups-pdf.cut='3'
+	set cups-pdf.cups-pdf.label='0'
+	set cups-pdf.cups-pdf.title_pref='0'
+	set cups-pdf.cups-pdf.anon_user='nobody'
+	set cups-pdf.cups-pdf.lower_case='1'
+	set cups-pdf.cups-pdf.user_prefix=''
+	set cups-pdf.cups-pdf.dir_prefix='0'
+	set cups-pdf.cups-pdf.remove_prefix=''
+	set cups-pdf.cups-pdf.anon_umask='0000'
+	set cups-pdf.cups-pdf.user_umask='0077'
+	set cups-pdf.cups-pdf.grp='lp'
+	set cups-pdf.cups-pdf.allow_unsafe_options='0'
+	set cups-pdf.cups-pdf.log='/var/log/cups'
+	set cups-pdf.cups-pdf.log_type='3'
+	set cups-pdf.cups-pdf.ghost_script='/usr/bin/gs'
+	set cups-pdf.cups-pdf.gs_tmp='/var/tmp'
+	set cups-pdf.cups-pdf.gs_call='%s -q -dCompatibilityLevel=%s -dNOPAUSE -dBATCH -dSAFER -sDEVICE=pdfwrite -sOutputFile="%s" -dAutoRotatePages=/PageByPage -dAutoFilterColorImages=false -dColorImageFilter=/FlateEncode -dPDFSETTINGS=/prepress %s'
+	set cups-pdf.cups-pdf.pdf_ver='1.4'
+	set cups-pdf.cups-pdf.post_processing=''
+	set cups-pdf.cups-pdf.decode_hex_strings='0'
+	set cups-pdf.cups-pdf.fix_newlines='0'
+	commit cups-pdf
+EOF
+fi
+
+/usr/sbin/cups-pdf-genconfig 2>/dev/null
+exit 0

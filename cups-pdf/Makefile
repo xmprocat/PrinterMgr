@@ -58,6 +58,9 @@ define Package/cups-pdf/install
 
 	$(INSTALL_DIR) $(1)/usr/sbin
 	$(INSTALL_BIN) $(CURDIR)/files/cups-pdf-genconfig $(1)/usr/sbin/
+
+	$(INSTALL_DIR) $(1)/etc/uci-defaults
+	$(INSTALL_BIN) $(CURDIR)/files/uci-defaults/cups-pdf $(1)/etc/uci-defaults/cups-pdf
 endef
 
 $(eval $(call BuildPackage,cups-pdf))

@@ -558,7 +558,6 @@ static int init(char *argv[]) {
   (void) umask(0077);
 
   group=getgrnam(Conf_Grp);
-    grpstat=setgid(group->gr_gid);
 
   if (strlen(Conf_Log)) {
     if (stat(Conf_Log, &fstatus) || !S_ISDIR(fstatus.st_mode)) {
@@ -577,7 +576,10 @@ static int init(char *argv[]) {
     log_event(CPERROR, "Grp not found: %s", Conf_Grp);
     return 1;
   }
-  else if (grpstat) {
+
+  grpstat=setgid(group->gr_gid);
+
+  if (grpstat) {
     log_event(CPERROR, "failed to set new gid: %s", Conf_Grp);
     return 1;
   }
