@@ -22,9 +22,6 @@ function index()
 	-- CBI 配置页（用于显示/修改 cups-pdf 设置）
 	entry({"admin", "services", "printermgr", "cups-pdf-settings"}, cbi("printermgr/cups-pdf-settings"), _("PDF Settings"), 20).leaf = true
 
-	-- CBI 配置页（用于显示/修改 samba4 设置）
-	entry({"admin", "services", "printermgr", "samba4-settings"}, cbi("printermgr/samba4-settings"), _("Samba Settings"), 30).leaf = true
-
 	-- 状态面板（template + ajax）
 	entry({"admin", "services", "printermgr", "status"}, template("printermgr_status"), _("Status"), 40).leaf = true
 
@@ -34,7 +31,7 @@ function index()
 	entry({"admin", "services", "printermgr_disable"}, call("act_disable"))
 end
 
--- 返回 JSON：cupsd 与 smbd 的安装/运行/init 脚本信息
+-- 返回 JSON：cupsd 的安装/运行/init 脚本信息
 function act_status()
 	local sys  = require "luci.sys"
 	local http = require "luci.http"
@@ -51,17 +48,11 @@ function act_status()
 		init_name = has_init("cupsd") and "cupsd" or nil
 	}
 
-	e.samba = {
-		installed = nixio.fs.access("/etc/config/samba4") or nixio.fs.access("/usr/sbin/smbd") or (samba_init ~= nil),
-		running   = (sys.call("pidof smbd > /dev/null") == 0) or (sys.call("pidof samba > /dev/null") == 0),
-		init_name = has_init("samba4") and "samba4" or nil
-	}
-
 	http.prepare_content("application/json")
 	http.write_json(e)
 end
 
--- 启用服务：传入 service=cupsd 或 service=samba
+-- 启用服务：传入 service=cupsd
 function act_enable()
 	local http = require "luci.http"
 	local sys  = require "luci.sys"
@@ -72,8 +63,6 @@ function act_enable()
 
 	if svc == "cupsd" then
 		if nixio.fs.access("/etc/init.d/cupsd") then init = "cupsd" end
-	elseif svc == "samba" then
-		if nixio.fs.access("/etc/init.d/samba4") then init = "samba4" end
 	end
 
 	local res = { service = svc, ok = false, msg = "" }
@@ -105,8 +94,6 @@ function act_disable()
 
 	if svc == "cupsd" then
 		if nixio.fs.access("/etc/init.d/cupsd") then init = "cupsd" end
-	elseif svc == "samba" then
-		if nixio.fs.access("/etc/init.d/samba4") then init = "samba4" end
 	end
 
 	local res = { service = svc, ok = false, msg = "" }

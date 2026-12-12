@@ -3,7 +3,7 @@
 -- mod by 2026-  xmprocat  <y6518@live.com> https://github.com/xmprocat/PrinterMgr
 
 local m = Map("cupsd", translate("Printer Manager"))
-m.description = translate("Printer Manager is used to manage the CUPS printing service and Samba printing/sharing service.")
+m.description = translate("Printer Manager is used to manage the CUPS printing service.")
 
 -- =================== 基本设置 ===================
 local s1 = m:section(TypedSection, "cupsd", translate("Basic Settings"))

@@ -9,7 +9,7 @@
 include $(TOPDIR)/rules.mk
 
 PKG_NAME:=cups
-PKG_VERSION:=2.4.16
+PKG_VERSION:=2.4.21
 PKG_RELEASE:=11
 PKG_SOURCE:=$(PKG_NAME)-$(PKG_VERSION)-source.tar.gz
 PKG_SOURCE_URL:=https://github.com/OpenPrinting/cups/releases/download/v$(PKG_VERSION)
@@ -24,19 +24,19 @@ define Package/cups/Default
   SUBMENU:=Printing
 endef
 
-define Package/cups
+define Package/cups-printermgr
 $(call Package/cups/Default)
   SECTION:=net
   CATEGORY:=Network
-  DEPENDS:=+libcups +libcupsmime  +libcupscgi +libcupsppdc +libusb-1.0
+  DEPENDS:=+libcups-printermgr +libcupsmime-printermgr  +libcupscgi-printermgr +libcupsppdc-printermgr +libusb-1.0
   TITLE:=Common UNIX Printing System (daemon)
 endef
 
-define Package/cups/description
+define Package/cups-printermgr/description
 	Common UNIX Printing System (daemon)
 endef
 
-define Package/cups/conffiles
+define Package/cups-printermgr/conffiles
 /etc/config/cupsd
 /etc/cups/classes.conf
 /etc/cups/cupsd.conf
@@ -44,59 +44,59 @@ define Package/cups/conffiles
 /etc/cups/ppd/
 endef
 
-define Package/cups-bsd
+define Package/cups-printermgr-bsd
 $(call Package/cups/Default)
   SECTION:=net
   CATEGORY:=Network
-  DEPENDS:=+libcups
+  DEPENDS:=+libcups-printermgr
   TITLE:=Common UNIX Printing System - BSD commands (old)
 endef
 
-define Package/cups-bsd/description
+define Package/cups-printermgr-bsd/description
 	Common UNIX Printing System - BSD commands (old)
 endef
 
-define Package/cups-client
+define Package/cups-printermgr-client
 $(call Package/cups/Default)
   SECTION:=net
   CATEGORY:=Network
-  DEPENDS:=+libcups +libcupsimage +libcupsmime
+  DEPENDS:=+libcups-printermgr +libcupsimage-printermgr +libcupsmime-printermgr
   TITLE:=Common UNIX Printing System - Client commands
 endef
 
-define Package/cups-client/conffiles
+define Package/cups-printermgr-client/conffiles
 /etc/cups/client.conf
 endef
 
-define Package/cups-client/description
+define Package/cups-printermgr-client/description
 	Common UNIX Printing System - Client commands
 endef
 
-define Package/cups-filters
+define Package/cups-printermgr-filters
 $(call Package/cups/Default)
   SECTION:=net
   CATEGORY:=Network
-  DEPENDS:=+libcupsimage
+  DEPENDS:=+libcupsimage-printermgr
   TITLE:=Common UNIX Printing System - Filter
 endef
 
-define Package/cups-filters/description
+define Package/cups-printermgr-filters/description
 	Common UNIX Printing System - Filter
 endef
 
-define Package/cups-ppdc
+define Package/cups-printermgr-ppdc
 $(call Package/cups/Default)
   SECTION:=net
   CATEGORY:=Network
-  DEPENDS:=+libcupsppdc
+  DEPENDS:=+libcupsppdc-printermgr
   TITLE:=Common UNIX Printing System - PPDC utils
 endef
 
-define Package/cups-ppdc/description
+define Package/cups-printermgr-ppdc/description
 	Common UNIX Printing System - PPDC utils
 endef
 
-define Package/libcups
+define Package/libcups-printermgr
 $(call Package/cups/Default)
   SECTION:=libs
   CATEGORY:=Libraries
@@ -104,55 +104,55 @@ $(call Package/cups/Default)
   TITLE:=Common UNIX Printing System - Core library
 endef
 
-define Package/libcups/description
+define Package/libcups-printermgr/description
 	Common UNIX Printing System - Core library
 endef
   
-  define Package/libcupscgi
+  define Package/libcupscgi-printermgr
 $(call Package/cups/Default)
   SECTION:=libs
   CATEGORY:=Libraries
-  DEPENDS:=+libcups
+  DEPENDS:=+libcups-printermgr
   TITLE:=Common UNIX Printing System - CGI library
 endef
 
-define Package/libcupscgi/description
+define Package/libcupscgi-printermgr/description
 	Common UNIX Printing System - CGI library
 endef
 
-define Package/libcupsimage
+define Package/libcupsimage-printermgr
 $(call Package/cups/Default)
   SECTION:=libs
   CATEGORY:=Libraries
-  DEPENDS:=+libcups
+  DEPENDS:=+libcups-printermgr
   TITLE:=Common UNIX Printing System - Image library
 endef
 
-define Package/libcupsimage/description
+define Package/libcupsimage-printermgr/description
 	Common UNIX Printing System - Image library
 endef
 
-define Package/libcupsmime
+define Package/libcupsmime-printermgr
 $(call Package/cups/Default)
   SECTION:=libs
   CATEGORY:=Libraries
-  DEPENDS:=+libcups
+  DEPENDS:=+libcups-printermgr
   TITLE:=Common UNIX Printing System - MIME library
 endef
 
-define Package/libcupsmime/description
+define Package/libcupsmime-printermgr/description
 	Common UNIX Printing System - MIME library
 endef
 
-define Package/libcupsppdc
+define Package/libcupsppdc-printermgr
 $(call Package/cups/Default)
   SECTION:=libs
   CATEGORY:=Libraries
-  DEPENDS:=+libcups +libstdcpp
+  DEPENDS:=+libcups-printermgr +libstdcpp
   TITLE:=Common UNIX Printing System - PPDC library
 endef
 
-define Package/libcupsppdc/description
+define Package/libcupsppdc-printermgr/description
 	Common UNIX Printing System - PPDC library
 endef
 
@@ -197,7 +197,7 @@ define Build/Compile
 		all install
 endef
 
-define Package/cups/install
+define Package/cups-printermgr/install
 	rm -rf $(1)/etc/cups
 	$(INSTALL_DIR) $(1)/etc/cups
 	$(CP) $(PKG_INSTALL_DIR)/etc/cups/* $(1)/etc/cups/
@@ -211,8 +211,7 @@ define Package/cups/install
 	$(CP) $(PKG_INSTALL_DIR)/usr/lib/cups/driver $(1)/usr/lib/cups
 	$(CP) $(PKG_INSTALL_DIR)/usr/lib/cups/monitor $(1)/usr/lib/cups
 	$(INSTALL_DIR) $(1)/usr/lib/cups/filter
-###	$(CP) $(PKG_INSTALL_DIR)/usr/lib/cups/filter/{commandtops,pstops} \
-		$(PKG_INSTALL_DIR)/usr/lib/cups/filter/gziptoany \
+	$(CP) $(PKG_INSTALL_DIR)/usr/lib/cups/filter/{commandtops,pstops,gziptoany} \
 		$(1)/usr/lib/cups/filter
 	$(INSTALL_DIR) $(1)/usr/share/cups/templates
 	$(CP) $(PKG_INSTALL_DIR)/usr/share/cups/templates/*.tmpl \
@@ -244,14 +243,14 @@ define Package/cups/install
 	chmod 700 $(1)/usr/lib/cups/backend/usb
 endef
 
-define Package/cups-bsd/install
+define Package/cups-printermgr-bsd/install
 	$(INSTALL_DIR) $(1)/usr/bin
 	$(INSTALL_BIN) $(PKG_INSTALL_DIR)/usr/bin/{lprm,lpq,lpr} $(1)/usr/bin/
 	$(INSTALL_DIR) $(1)/usr/sbin
 	$(INSTALL_BIN) $(PKG_INSTALL_DIR)/usr/sbin/lpc $(1)/usr/sbin/
 endef
 
-define Package/cups-client/install
+define Package/cups-printermgr-client/install
 	$(INSTALL_DIR) $(1)/usr/bin
 	$(INSTALL_BIN) \
 		$(PKG_INSTALL_DIR)/usr/bin/{lp,cancel,cupstestppd} \
@@ -265,41 +264,41 @@ define Package/cups-client/install
 	(cd $(1)/usr/sbin; ln -sf cupsaccept accept; ln -sf cupsaccept cupsenable; ln -sf cupsaccept cupsdisable; ln -sf cupsaccept reject; ln -sf cupsaccept cupsreject;)
 endef
 
-define Package/cups-filters/install
+define Package/cups-printermgr-filters/install
 	$(INSTALL_DIR) $(1)/usr/lib/cups/filter
 	$(CP) $(PKG_INSTALL_DIR)/usr/lib/cups/filter/{rastertoepson,rastertohp,rastertolabel,rastertopwg} \
 		$(1)/usr/lib/cups/filter
 	(cd $(1)/usr/lib/cups/filter; ln -sf rastertolabel rastertodymo;)
 endef
 
-define Package/cups-ppdc/install
+define Package/cups-printermgr-ppdc/install
 	$(INSTALL_DIR) $(1)/usr/bin
 	$(INSTALL_BIN) \
 		$(PKG_INSTALL_DIR)/usr/bin/{ppdc,ppdhtml,ppdi,ppdmerge,ppdpo} \
 		$(1)/usr/bin/
 endef
 
-define Package/libcups/install
+define Package/libcups-printermgr/install
 	$(INSTALL_DIR) $(1)/usr/lib
 	$(CP) $(PKG_BUILD_DIR)/cups/libcups.so* $(1)/usr/lib/
 endef
 
-define Package/libcupscgi/install
+define Package/libcupscgi-printermgr/install
 	$(INSTALL_DIR) $(1)/usr/lib
 	$(CP) $(PKG_BUILD_DIR)/cgi-bin/libcupscgi.a $(1)/usr/lib/
 endef
 
-define Package/libcupsimage/install
+define Package/libcupsimage-printermgr/install
 	$(INSTALL_DIR) $(1)/usr/lib
 	$(CP) $(PKG_BUILD_DIR)/cups/libcupsimage.so* $(1)/usr/lib/
 endef
 
-define Package/libcupsmime/install
+define Package/libcupsmime-printermgr/install
 	$(INSTALL_DIR) $(1)/usr/lib
 	$(CP) $(PKG_BUILD_DIR)/scheduler/libcupsmime.a $(1)/usr/lib/
 endef
 
-define Package/libcupsppdc/install
+define Package/libcupsppdc-printermgr/install
 	$(INSTALL_DIR) $(1)/usr/lib
 	$(CP) $(PKG_BUILD_DIR)/ppdc/libcupsppdc.a $(1)/usr/lib/
 endef
@@ -313,13 +312,13 @@ define Build/InstallDev
 	$(CP) $(PKG_BUILD_DIR)/cups/libcups*.so* $(1)/usr/lib/
 endef
 
-$(eval $(call BuildPackage,cups))
-$(eval $(call BuildPackage,libcups))
-$(eval $(call BuildPackage,libcupscgi))
-$(eval $(call BuildPackage,libcupsimage))
-$(eval $(call BuildPackage,libcupsmime))
-$(eval $(call BuildPackage,libcupsppdc))
-$(eval $(call BuildPackage,cups-bsd))
-$(eval $(call BuildPackage,cups-client))
-$(eval $(call BuildPackage,cups-filters))
-$(eval $(call BuildPackage,cups-ppdc))
+$(eval $(call BuildPackage,cups-printermgr))
+$(eval $(call BuildPackage,libcups-printermgr))
+$(eval $(call BuildPackage,libcupscgi-printermgr))
+$(eval $(call BuildPackage,libcupsimage-printermgr))
+$(eval $(call BuildPackage,libcupsmime-printermgr))
+$(eval $(call BuildPackage,libcupsppdc-printermgr))
+$(eval $(call BuildPackage,cups-printermgr-bsd))
+$(eval $(call BuildPackage,cups-printermgr-client))
+$(eval $(call BuildPackage,cups-printermgr-filters))
+$(eval $(call BuildPackage,cups-printermgr-ppdc))

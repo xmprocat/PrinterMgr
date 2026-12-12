@@ -8,8 +8,8 @@
 include $(TOPDIR)/rules.mk
 
 LUCI_TITLE:=LuCI Support for printer manager
-LUCI_DEPENDS:= +cups +luci-compat +samba4-printer-server +kmod-usb-printer +kmod-usb2 +cups-pdf
-PKG_VERSION:=1.0.1
+LUCI_DEPENDS:= +cups-printermgr +luci-compat +kmod-usb-printer +kmod-usb2 +cups-pdf +hplip-printer
+PKG_VERSION:=2.0.0
 
 include $(TOPDIR)/feeds/luci/luci.mk
 

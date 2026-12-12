@@ -13,7 +13,7 @@ PKG_VERSION:=3.0.3
 PKG_RELEASE:=1
 
 PKG_BUILD_DIR:=$(BUILD_DIR)/$(PKG_NAME)-$(PKG_VERSION)
-PKG_BUILD_DEPENDS:=cups
+PKG_BUILD_DEPENDS:=cups-printermgr
 
 include $(INCLUDE_DIR)/package.mk
 
@@ -21,7 +21,7 @@ define Package/cups-pdf
   SECTION:=net
   CATEGORY:=Network
   SUBMENU:=Printing
-  DEPENDS:=+cups +libcups
+  DEPENDS:=+cups-printermgr +libcups-printermgr
   TITLE:=CUPS-PDF virtual printer backend
   URL:=https://www.cups-pdf.de
 endef

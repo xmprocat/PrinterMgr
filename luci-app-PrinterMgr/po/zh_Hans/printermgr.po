@@ -14,14 +14,11 @@ msgstr ""
 msgid "Printer Manager"
 msgstr "打印机管理"
 
-msgid "Printer Manager is used to manage the CUPS printing service and Samba printing/sharing service."
-msgstr "打印机管理用于配置 CUPS 打印服务和 Samba 打印/共享服务。"
+msgid "Printer Manager is used to manage the CUPS printing service."
+msgstr "打印机管理用于配置 CUPS 打印服务。"
 
 msgid "CUPS Settings"
 msgstr "CUPS 设置"
-
-msgid "Samba Settings"
-msgstr "Samba 设置"
 
 msgid "Status"
 msgstr "状态"
@@ -198,151 +195,6 @@ msgstr "共享打印机"
 msgid "Allow network clients to discover and print to shared printers. Disable to restrict printing to localhost only."
 msgstr "允许网络客户端发现并打印到共享打印机。关闭则仅允许本机打印。"
 
-# ---------- Samba4 ----------
-msgid "Samba Printer & Share Settings"
-msgstr "Samba 打印机与共享设置"
-
-msgid "Manage Samba network shares, printer sharing, and Windows printer driver download support."
-msgstr "管理 Samba 网络共享、打印机共享以及 Windows 打印机驱动下载。"
-
-msgid "General Settings"
-msgstr "通用设置"
-
-msgid "Workgroup"
-msgstr "工作组"
-
-msgid "The Windows workgroup or NT domain name. Must match the workgroup of your Windows clients."
-msgstr "Windows 工作组或 NT 域名。必须与 Windows 客户端的工作组名称一致。"
-
-msgid "Description"
-msgstr "服务器描述"
-
-msgid "Server description string shown in Windows network neighborhood."
-msgstr "在 Windows 网上邻居中显示的服务器描述信息。"
-
-msgid "Character Set"
-msgstr "字符集"
-
-msgid "Character encoding used internally by Samba. UTF-8 is recommended for multi-language environments."
-msgstr "Samba 内部使用的字符编码。多语言环境建议使用 UTF-8。"
-
-msgid "Enable extra Tuning"
-msgstr "启用额外性能调优"
-
-msgid "Enable community-driven tuning parameters that may improve write speeds and WiFi operation. Not recommended if multiple clients write to the same files simultaneously."
-msgstr "启用社区优化的性能调优参数，可提升写入速度和 WiFi 表现。多客户端同时写入同一文件时不建议启用。"
-
-msgid "Force synchronous I/O"
-msgstr "强制同步 I/O"
-
-msgid "On lower-end devices, forcing synchronous I/O instead of the default asynchronous may increase speeds."
-msgstr "在低端设备上，强制使用同步 I/O 而非默认的异步 I/O 可能会提升速度。"
-
-msgid "Enable macOS compatible shares"
-msgstr "启用 macOS 兼容共享"
-
-msgid "Enables Apple's AAPL extension globally and adds macOS compatibility options to all shares."
-msgstr "全局启用 Apple AAPL 扩展，并为所有共享添加 macOS 兼容选项。"
-
-msgid "Allow legacy (insecure) protocols"
-msgstr "允许旧版（不安全）协议"
-
-msgid "Allow legacy SMBv1/Lanman connections for older devices without SMBv2.1/3 support."
-msgstr "允许旧版 SMBv1/Lanman 连接，用于不支持 SMBv2.1/3 的老旧设备。"
-
-msgid "Printer Spool Share [printers]"
-msgstr "打印机假脱机共享 [printers]"
-
-msgid "Windows clients send print jobs to this share. Samba spools them before passing to CUPS."
-msgstr "Windows 客户端将打印作业发送到此共享。Samba 在将作业传递给 CUPS 之前先进行假脱机缓存。"
-
-msgid "Spool Directory"
-msgstr "假脱机目录"
-
-msgid "Path where Samba temporarily stores print jobs before processing. Must be writable by the samba user."
-msgstr "Samba 在打印前临时存储打印作业的路径。必须对 Samba 用户可写。"
-
-msgid "Browseable"
-msgstr "可浏览"
-
-msgid "Whether the spool share appears in network browse lists. Usually set to No for printer spools."
-msgstr "假脱机共享是否显示在网络浏览列表中。打印机假脱机通常设置为否。"
-
-msgid "Allow Guests"
-msgstr "允许来宾访问"
-
-msgid "Allow guest access to the printer spool without authentication. Disable for security in most setups."
-msgstr "允许无认证的来宾访问打印机假脱机。出于安全考虑，大多数场景建议关闭。"
-
-msgid "Create Mask"
-msgstr "创建权限掩码"
-
-msgid "File permission mask for spool files created by Samba. 0700 restricts access to the owner only."
-msgstr "Samba 创建的假脱机文件的权限掩码。0700 表示仅文件所有者可访问。"
-
-msgid "Printer Drivers Share [print$]"
-msgstr "打印机驱动共享 [print$]"
-
-msgid "Windows clients download printer drivers from this share. Required for Point and Print driver deployment."
-msgstr "Windows 客户端从此共享下载打印机驱动。是 Point and Print 驱动部署的必要条件。"
-
-msgid "Drivers Directory"
-msgstr "驱动程序目录"
-
-msgid "Path where Windows printer drivers are stored for client download. Must exist and contain driver files for automatic deployment."
-msgstr "存放 Windows 打印机驱动供客户端下载的路径。需预先存在并包含驱动文件方可实现自动部署。"
-
-msgid "Whether the drivers share appears in network browse lists. Enable so clients can discover it."
-msgstr "驱动共享是否显示在网络浏览列表中。建议启用以便客户端发现。"
-
-msgid "Read Only"
-msgstr "只读"
-
-msgid "Set to Yes if drivers are pre-installed and should not be modified by clients. Set to No to allow remote driver uploads by admin users."
-msgstr "如驱动已预装且不允许客户端修改，设为是。设为否则允许管理员用户远程上传驱动。"
-
-msgid "Write List"
-msgstr "写入列表"
-
-msgid "Users or groups allowed to upload/modify printer drivers remotely. Format: 'root @lpadmin'. Requires Read Only set to No for the listed users to have write access."
-msgstr "允许远程上传/修改打印机驱动的用户或组。格式：'root @lpadmin'。需将只读设为否，列表中的用户才具有写入权限。"
-
-msgid "Shared Directories"
-msgstr "共享目录"
-
-msgid "Add directories to share over the network. Each directory refers to a folder on a mounted device."
-msgstr "添加通过网络共享的目录。每个目录指向已挂载设备上的一个文件夹。"
-
-msgid "Share Name"
-msgstr "共享名称"
-
-msgid "Directory Path"
-msgstr "目录路径"
-
-msgid "Force Root"
-msgstr "强制 Root 权限"
-
-msgid "Allowed Users"
-msgstr "允许的用户"
-
-msgid "Guests Only"
-msgstr "仅来宾"
-
-msgid "Inherit Owner"
-msgstr "继承所有者"
-
-msgid "Directory Mask"
-msgstr "目录权限掩码"
-
-msgid "VFS Objects"
-msgstr "VFS 对象"
-
-msgid "Apple Time Machine Share"
-msgstr "Apple 时间机器备份"
-
-msgid "Time Machine Size (GB)"
-msgstr "Time Machine 大小 (GB)"
-
 # ---------- CUPS-PDF ----------
 msgid "PDF Settings"
 msgstr "PDF 设置"
@@ -487,9 +339,6 @@ msgstr "允许不安全选项"
 
 msgid "Allow users to override any option including those posing SEVERE SECURITY RISKS. Enable only if you fully understand the implications."
 msgstr "允许用户覆盖任何选项，包括存在严重安全风险的选项。仅在完全理解影响时启用。"
-
-msgid "Logging Settings"
-msgstr "日志设置"
 
 msgid "Log Directory"
 msgstr "日志目录"
