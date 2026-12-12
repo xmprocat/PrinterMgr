@@ -2,7 +2,7 @@
 # Generate /etc/cups/cups-pdf.conf from UCI config /etc/config/cups-pdf
 
 CONF="/etc/cups/cups-pdf.conf"
-PREFIX="cups-pdf.cups-pdf"
+PREFIX="cups_pdf.cups_pdf"
 
 get_uci() {
 	uci -q get "${PREFIX}.${1}" 2>/dev/null

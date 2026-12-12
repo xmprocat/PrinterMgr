@@ -1,7 +1,7 @@
 -- Copyright (C) 2026  xmprocat  <y6518@live.com> https://github.com/xmprocat/PrinterMgr
 -- CUPS-PDF backend configuration (cups-pdf.conf)
 
-local m = Map("cups-pdf", translate("CUPS-PDF Settings"),
+local m = Map("cups_pdf", translate("CUPS-PDF Settings"),
     translate("CUPS-PDF is a virtual printer backend that converts print jobs to PDF files via GhostScript."))
 
 m.on_after_commit = function(self)
@@ -9,7 +9,7 @@ m.on_after_commit = function(self)
 end
 
 -- =================== 路径设置 ===================
-local s_path = m:section(TypedSection, "cups-pdf", translate("Path Settings"))
+local s_path = m:section(TypedSection, "cups_pdf", translate("Path Settings"))
 s_path.addremove = false
 s_path.anonymous = true
 
@@ -35,7 +35,7 @@ o.placeholder = "/var/spool/cups-pdf/SPOOL"
 o.default = "/var/spool/cups-pdf/SPOOL"
 
 -- =================== 文件命名设置 ===================
-local s_name = m:section(TypedSection, "cups-pdf", translate("Filename Settings"))
+local s_name = m:section(TypedSection, "cups_pdf", translate("Filename Settings"))
 s_name.addremove = false
 s_name.anonymous = true
 
@@ -71,7 +71,7 @@ o:value("1", translate("Prefer commandline title"))
 o.default = "0"
 
 -- =================== 用户设置 ===================
-local s_user = m:section(TypedSection, "cups-pdf", translate("User Settings"))
+local s_user = m:section(TypedSection, "cups_pdf", translate("User Settings"))
 s_user.addremove = false
 s_user.anonymous = true
 
@@ -111,7 +111,7 @@ o = s_user:option(Value, "remove_prefix",
 o.default = ""
 
 -- =================== 安全设置 ===================
-local s_sec = m:section(TypedSection, "cups-pdf", translate("Security Settings"))
+local s_sec = m:section(TypedSection, "cups_pdf", translate("Security Settings"))
 s_sec.addremove = false
 s_sec.anonymous = true
 
@@ -143,7 +143,7 @@ o = s_sec:option(Flag, "allow_unsafe_options",
 o.default = 0
 
 -- =================== 日志设置 ===================
-local s_log = m:section(TypedSection, "cups-pdf", translate("Logging Settings"))
+local s_log = m:section(TypedSection, "cups_pdf", translate("Logging Settings"))
 s_log.addremove = false
 s_log.anonymous = true
 
@@ -166,7 +166,7 @@ o:value("7", translate("Full (Errors+Status+Debug)"))
 o.default = "3"
 
 -- =================== PDF 转换设置 ===================
-local s_conv = m:section(TypedSection, "cups-pdf", translate("PDF Conversion Settings"))
+local s_conv = m:section(TypedSection, "cups_pdf", translate("PDF Conversion Settings"))
 s_conv.addremove = false
 s_conv.anonymous = true
 
@@ -208,7 +208,7 @@ o = s_conv:option(Value, "post_processing",
 o.default = ""
 
 -- =================== 实验性设置 ===================
-local s_exp = m:section(TypedSection, "cups-pdf", translate("Experimental Settings"))
+local s_exp = m:section(TypedSection, "cups_pdf", translate("Experimental Settings"))
 s_exp.addremove = false
 s_exp.anonymous = true
 

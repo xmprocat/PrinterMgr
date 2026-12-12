@@ -1,36 +1,34 @@
 #!/bin/sh
-# UCI defaults for CUPS-PDF
+# Ensure CUPS-PDF UCI config exists (UCI identifiers must not contain '-')
 
-uci -q get cups-pdf.cups-pdf >/dev/null && exit 0
-
-uci -q batch <<-EOF
-	set cups-pdf.cups-pdf=cups-pdf
-	set cups-pdf.cups-pdf.out='/var/spool/cups-pdf/${USER}'
-	set cups-pdf.cups-pdf.anon_dir_name='/var/spool/cups-pdf/ANONYMOUS'
-	set cups-pdf.cups-pdf.spool='/var/spool/cups-pdf/SPOOL'
-	set cups-pdf.cups-pdf.truncate='64'
-	set cups-pdf.cups-pdf.cut='3'
-	set cups-pdf.cups-pdf.label='0'
-	set cups-pdf.cups-pdf.title_pref='0'
-	set cups-pdf.cups-pdf.anon_user='nobody'
-	set cups-pdf.cups-pdf.lower_case='1'
-	set cups-pdf.cups-pdf.user_prefix=''
-	set cups-pdf.cups-pdf.dir_prefix='0'
-	set cups-pdf.cups-pdf.remove_prefix=''
-	set cups-pdf.cups-pdf.anon_umask='0000'
-	set cups-pdf.cups-pdf.user_umask='0077'
-	set cups-pdf.cups-pdf.grp='lp'
-	set cups-pdf.cups-pdf.allow_unsafe_options='0'
-	set cups-pdf.cups-pdf.log='/var/log/cups'
-	set cups-pdf.cups-pdf.log_type='3'
-	set cups-pdf.cups-pdf.ghost_script='/usr/bin/gs'
-	set cups-pdf.cups-pdf.gs_tmp='/var/tmp'
-	set cups-pdf.cups-pdf.gs_call='%s -q -dCompatibilityLevel=%s -dNOPAUSE -dBATCH -dSAFER -sDEVICE=pdfwrite -sOutputFile="%s" -dAutoRotatePages=/PageByPage -dAutoFilterColorImages=false -dColorImageFilter=/FlateEncode -dPDFSETTINGS=/prepress %s'
-	set cups-pdf.cups-pdf.pdf_ver='1.4'
-	set cups-pdf.cups-pdf.post_processing=''
-	set cups-pdf.cups-pdf.decode_hex_strings='0'
-	set cups-pdf.cups-pdf.fix_newlines='0'
-	commit cups-pdf
+[ -f /etc/config/cups_pdf ] || cat > /etc/config/cups_pdf <<-'EOF'
+config cups_pdf 'cups_pdf'
+	option out '/var/spool/cups-pdf/${USER}'
+	option anon_dir_name '/var/spool/cups-pdf/ANONYMOUS'
+	option spool '/var/spool/cups-pdf/SPOOL'
+	option truncate '64'
+	option cut '3'
+	option label '0'
+	option title_pref '0'
+	option anon_user 'nobody'
+	option lower_case '1'
+	option user_prefix ''
+	option dir_prefix '0'
+	option remove_prefix ''
+	option anon_umask '0000'
+	option user_umask '0077'
+	option grp 'lp'
+	option allow_unsafe_options '0'
+	option log '/var/log/cups'
+	option log_type '3'
+	option ghost_script '/usr/bin/gs'
+	option gs_tmp '/var/tmp'
+	option gs_call '%s -q -dCompatibilityLevel=%s -dNOPAUSE -dBATCH -dSAFER -sDEVICE=pdfwrite -sOutputFile="%s" -dAutoRotatePages=/PageByPage -dAutoFilterColorImages=false -dColorImageFilter=/FlateEncode -dPDFSETTINGS=/prepress %s'
+	option pdf_ver '1.4'
+	option post_processing ''
+	option decode_hex_strings '0'
+	option fix_newlines '0'
 EOF
 
+/usr/sbin/cups-pdf-genconfig 2>/dev/null
 exit 0
