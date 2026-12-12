@@ -38,7 +38,6 @@ CONFIGURE_ARGS += \
 	--disable-gtk \
 	--disable-dbus \
 	--disable-cups \
-	--disable-openjpeg \
 	--without-libtiff \
 	--without-ijs \
 	--without-libpaper \
