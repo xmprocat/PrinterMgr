@@ -24,7 +24,7 @@ PKG_SOURCE:=hplip-$(PKG_VERSION).tar.gz
 PKG_SOURCE_URL:=@SF/hplip
 PKG_HASH:=55ddf24e22d3050bbbfd95ffd797c20f83d6e962bb40157b3e07a35d9e5eec45
 
-PKG_BUILD_DEPENDS:=libcups-printermgr
+PKG_BUILD_DEPENDS:=cups
 PKG_LICENSE:=GPL-2.0
 PKG_CPE_ID:=cpe:/a:hp:linux_imaging_and_printing_project
 
