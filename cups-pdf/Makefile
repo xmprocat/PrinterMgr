@@ -21,7 +21,7 @@ define Package/cups-pdf
   SECTION:=net
   CATEGORY:=Network
   SUBMENU:=Printing
-  DEPENDS:=+cups-printermgr +libcups-printermgr
+  DEPENDS:=+cups-printermgr +libcups-printermgr +ghostscript
   TITLE:=CUPS-PDF virtual printer backend
   URL:=https://www.cups-pdf.de
 endef
