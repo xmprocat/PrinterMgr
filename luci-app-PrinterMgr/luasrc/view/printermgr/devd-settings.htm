@@ -2,14 +2,14 @@
 
 <h2 name="content"><%:Device Discovery%></h2>
 
-<% if message then %>
-<div class="alert-message warning"><%=luci.util.pcdata(message)%></div>
+<% if devd_message then %>
+<div class="alert-message warning"><%=luci.util.pcdata(devd_message)%></div>
 <% end %>
 
 <form method="post" action="<%=luci.dispatcher.build_url("admin/services/printermgr/devd-save")%>">
 	<fieldset class="cbi-section">
 		<legend><%:Configuration (/etc/devds_info.json)%></legend>
-		<textarea name="config" rows="30" wrap="off" style="width:100%;font-family:monospace;"><%=luci.util.pcdata(config or "")%></textarea>
+		<textarea name="config" rows="30" wrap="off" style="width:100%;font-family:monospace;"><%=luci.util.pcdata(devd_config or "")%></textarea>
 	</fieldset>
 	<div class="cbi-page-actions">
 		<input type="submit" class="cbi-button cbi-button-apply" value="<%:Save%>" />

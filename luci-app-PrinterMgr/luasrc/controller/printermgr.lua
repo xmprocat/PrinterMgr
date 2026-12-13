@@ -122,8 +122,8 @@ function devd_settings()
 
 	http.prepare_content("text/html")
 	luci.template.render("printermgr/devd-settings", {
-		config = config,
-		message = nil
+		devd_config = config,
+		devd_message = nil
 	})
 end
 
@@ -146,8 +146,8 @@ function devd_save()
 	if not valid then
 		http.prepare_content("text/html")
 		luci.template.render("printermgr/devd-settings", {
-			config = data,
-			message = "Invalid JSON configuration"
+			devd_config = data,
+			devd_message = "Invalid JSON configuration"
 		})
 		return
 	end
