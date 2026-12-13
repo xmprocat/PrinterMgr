@@ -124,34 +124,6 @@ o:value("error", translate("Error"))
 o:value("none", translate("None"))
 o.default = "info"
 
-o = s4:option(Value, "access_log",
-    translate("Access Log"),
-    translate("Path to the access log file. Records all HTTP requests to the CUPS server.")
-)
-o.datatype = "string"
-o.default = "/var/log/cups/access_log"
-
-o = s4:option(Value, "error_log",
-    translate("Error Log"),
-    translate("Path to the error log file. Records server errors and important operational messages.")
-)
-o.datatype = "string"
-o.default = "/var/log/cups/error_log"
-
-o = s4:option(Value, "page_log",
-    translate("Page Log"),
-    translate("Path to the page log file. Records every printed page for accounting purposes.")
-)
-o.datatype = "string"
-o.default = "/var/log/cups/page_log"
-
-o = s4:option(Value, "max_log_size",
-    translate("Max Log Size"),
-    translate("Maximum log file size in KB. Logs are rotated when this size is reached.")
-)
-o.datatype = "uinteger"
-o.default = 10240
-
 -- =================== 访问控制 ===================
 local s5 = m:section(TypedSection, "cupsd", translate("Access Control"))
 s5.addremove = false
@@ -163,5 +135,9 @@ o = s5:option(Value, "allow_network",
 )
 o.datatype = "cidr4"
 o.placeholder = translate("e.g. 192.168.1.0/24")
+
+m.on_after_commit = function(self)
+	luci.sys.call("/etc/init.d/cupsd restart >/dev/null 2>&1")
+end
 
 return m

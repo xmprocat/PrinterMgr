@@ -141,30 +141,6 @@ msgstr "error (错误)"
 msgid "None"
 msgstr "none (关闭)"
 
-msgid "Access Log"
-msgstr "访问日志路径"
-
-msgid "Path to the access log file. Records all HTTP requests to the CUPS server."
-msgstr "访问日志文件路径。记录所有对 CUPS 服务器的 HTTP 请求。"
-
-msgid "Error Log"
-msgstr "错误日志路径"
-
-msgid "Path to the error log file. Records server errors and important operational messages."
-msgstr "错误日志文件路径。记录服务器错误和重要运行信息。"
-
-msgid "Page Log"
-msgstr "页面日志路径"
-
-msgid "Path to the page log file. Records every printed page for accounting purposes."
-msgstr "页面日志文件路径。记录每一页打印输出，用于打印量统计。"
-
-msgid "Max Log Size"
-msgstr "日志最大大小"
-
-msgid "Maximum log file size in KB. Logs are rotated when this size is reached."
-msgstr "日志文件最大大小（KB）。达到此大小时日志将自动轮转。"
-
 msgid "Access Control"
 msgstr "访问控制"
 
