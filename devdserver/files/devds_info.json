@@ -5,12 +5,13 @@
         "base.class":"route",
         "sub.class":"",
         "devices.attr":"",
-        "mcast.list":"br0,usb0",
-        "ucast.list":"macvlan1",
+        "mcast.list":"",
+        "ucast.list":"",
         "ka.times":"3",
-        "mac.ifname":"br0",
+        "mac.ifname":"",
         "services":{
-            "web.port":"80"
+            "web.port":"80",
+            "cupsd.port":"631"
         }
     },
     "CatRoute2" :{
