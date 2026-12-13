@@ -423,3 +423,27 @@ msgstr "配置 (/etc/devds_info.json)"
 
 msgid "Invalid JSON configuration"
 msgstr "JSON 配置无效"
+
+msgid "Configure the mDNS device discovery service. Protocol fields are fixed; only the network parameters below are configurable. Saving regenerates /etc/devds_info.json and restarts devdserver."
+msgstr "配置 mDNS 设备发现服务。协议字段固定，仅以下网络参数可修改。保存后会重新生成 /etc/devds_info.json 并重启 devdserver。"
+
+msgid "Multicast Interfaces"
+msgstr "多播网卡"
+
+msgid "Comma-separated interfaces for mDNS multicast, e.g. br-lan. Leave empty to use all interfaces."
+msgstr "用于 mDNS 多播的网卡，多个以逗号分隔，例如 br-lan。留空表示使用所有网卡。"
+
+msgid "Keepalive Interval (seconds)"
+msgstr "保活间隔（秒）"
+
+msgid "MAC Interface"
+msgstr "MAC 网卡"
+
+msgid "Interface used to obtain the MAC address, e.g. br-lan. Leave empty to use the default MAC."
+msgstr "用于获取 MAC 地址的网卡，例如 br-lan。留空表示使用默认 MAC。"
+
+msgid "Services"
+msgstr "服务"
+
+msgid "CUPS running"
+msgstr "CUPS 运行中"

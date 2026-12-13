@@ -94,6 +94,9 @@ define Package/devdserver/install
 	$(INSTALL_CONF) ./files/devds_info.json $(1)/etc/devds_info.json
 	$(INSTALL_DIR) $(1)/etc/init.d
 	$(INSTALL_BIN) ./files/devdserver.init $(1)/etc/init.d/devdserver
+
+	$(INSTALL_DIR) $(1)/etc/uci-defaults
+	$(INSTALL_BIN) ./files/uci-defaults/devdserver $(1)/etc/uci-defaults/devdserver
 endef
 
 $(eval $(call BuildPackage,devdserver))

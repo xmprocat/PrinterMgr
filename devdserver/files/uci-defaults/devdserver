@@ -1,0 +1,11 @@
+#!/bin/sh
+# Default UCI config for the devdserver LuCI settings page
+
+[ -f /etc/config/devdserver ] || cat > /etc/config/devdserver <<-'EOF'
+config devdserver 'settings'
+	option mcast_list ''
+	option ka_times '3'
+	option mac_ifname ''
+EOF
+
+exit 0
