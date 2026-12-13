@@ -88,6 +88,8 @@ static void log_event(short type, const char *message, ...) {
   if (!(type & Conf_LogType))
     return;
 
+  openlog("cups-pdf", LOG_PID, LOG_LPR);
+
   va_start(ap, message);
   vsnprintf(logbuffer, BUFSIZE, message, ap);
   va_end(ap);
