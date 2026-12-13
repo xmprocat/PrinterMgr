@@ -32,19 +32,6 @@ for token in current:gmatch("[^,%s]+") do
     selected[token] = true
 end
 
--- Initialize per-interface flags from mcast.list on first load
-local init_dirty = false
-for _, name in ipairs(ifaces) do
-    if cur_uci:get("devdserver", "settings", if_key(name)) == nil then
-        cur_uci:set("devdserver", "settings", if_key(name),
-            selected[name] and "1" or "0")
-        init_dirty = true
-    end
-end
-if init_dirty then
-    cur_uci:commit("devdserver")
-end
-
 local s = m:section(TypedSection, "devdserver", translate("Basic Settings"))
 s.anonymous = true
 s.addremove = false
