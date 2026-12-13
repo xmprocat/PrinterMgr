@@ -77,14 +77,14 @@ define Build/Compile
 		-I$(PKG_BUILD_DIR)/service/third_party/cJSON \
 		-c $(PKG_BUILD_DIR)/service/mdns_responder.cpp \
 		-o $(PKG_BUILD_DIR)/mdns_responder.o
-	$(TARGET_CXX) $(TARGET_LDFLAGS) -o $(PKG_BUILD_DIR)/devdserver \
+	$(TARGET_CXX) $(TARGET_LDFLAGS) -static-libstdc++ -static-libgcc -o $(PKG_BUILD_DIR)/devdserver \
 		$(PKG_BUILD_DIR)/cJSON.o \
 		$(PKG_BUILD_DIR)/mdns_wire.o \
 		$(PKG_BUILD_DIR)/mdns_platform_posix.o \
 		$(PKG_BUILD_DIR)/main.o \
 		$(PKG_BUILD_DIR)/config.o \
 		$(PKG_BUILD_DIR)/mdns_responder.o \
-		-lpthread
+		-lpthread -lgcc_eh
 endef
 
 define Package/devdserver/install
