@@ -147,8 +147,6 @@ function devd_settings()
 		devd_selected = selected,
 		devd_ka = uci:get("devdserver", "settings", "ka_times") or "3",
 		devd_macif = uci:get("devdserver", "settings", "mac_ifname") or "",
-		devd_services = (sys.call("pidof cupsd > /dev/null") == 0)
-			and "web.port = 80, cupsd.port = 631" or "web.port = 80",
 		devd_message = nil,
 		devd_effective = effective
 	})
