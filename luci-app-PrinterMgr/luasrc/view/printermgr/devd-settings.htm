@@ -1,0 +1,69 @@
+<%+header%>
+
+<h2 name="content"><%:Device Discovery%></h2>
+
+<% if devd_message then %>
+<div class="alert-message warning"><%=luci.util.pcdata(devd_message)%></div>
+<% end %>
+
+<form id="devd-form" method="post" action="<%=luci.dispatcher.build_url("admin/services/printermgr/devd-save")%>">
+	<fieldset class="cbi-section">
+		<legend><%:Basic Settings%></legend>
+
+		<div class="cbi-value">
+			<label class="cbi-value-title"><%:Multicast Interfaces%></label>
+			<div class="cbi-value-field">
+				<select id="devd-mcast" multiple="multiple" size="6" class="cbi-input-select" style="height:auto; min-height:150px; min-width:260px;">
+					<% for _, name in ipairs(devd_ifaces) do %>
+					<option value="<%=luci.util.pcdata(name)%>"<% if devd_selected[name] then %> selected="selected"<% end %>><%=luci.util.pcdata(name)%></option>
+					<% end %>
+				</select>
+				<input type="hidden" name="mcast" id="devd-mcast-value" />
+				<div class="cbi-value-description"><%:Select the interfaces for mDNS multicast (multiple selection). Leave empty to use all interfaces.%></div>
+			</div>
+		</div>
+
+		<div class="cbi-value">
+			<label class="cbi-value-title"><%:Keepalive Interval (seconds)%></label>
+			<div class="cbi-value-field">
+				<input type="text" name="ka_times" class="cbi-input-text" value="<%=luci.util.pcdata(devd_ka)%>" />
+			</div>
+		</div>
+
+		<div class="cbi-value">
+			<label class="cbi-value-title"><%:MAC Interface%></label>
+			<div class="cbi-value-field">
+				<select name="mac_ifname" class="cbi-input-select">
+					<option value=""><%:Auto%></option>
+					<% for _, name in ipairs(devd_ifaces) do %>
+					<option value="<%=luci.util.pcdata(name)%>"<% if devd_macif == name then %> selected="selected"<% end %>><%=luci.util.pcdata(name)%></option>
+					<% end %>
+				</select>
+				<div class="cbi-value-description"><%:Select the interface used to obtain the MAC address.%></div>
+			</div>
+		</div>
+
+		<div class="cbi-value">
+			<label class="cbi-value-title"><%:Services%></label>
+			<div class="cbi-value-field"><%=luci.util.pcdata(devd_services)%></div>
+		</div>
+	</fieldset>
+
+	<div class="cbi-page-actions">
+		<input type="submit" class="cbi-button cbi-button-apply" value="<%:Save & Apply%>" />
+	</div>
+</form>
+
+<script type="text/javascript"><!--
+document.getElementById('devd-form').addEventListener('submit', function() {
+	var sel = document.getElementById('devd-mcast');
+	var vals = [];
+	for (var i = 0; i < sel.options.length; i++)
+		if (sel.options[i].selected)
+			vals.push(sel.options[i].value);
+	document.getElementById('devd-mcast-value').value = vals.join(',');
+});
+//-->
+</script>
+
+<%+footer%>

@@ -6,25 +6,7 @@ USE_PROCD=1
 
 PROG=/usr/bin/devdserver
 
-# Keep per-interface Flag options in UCI in sync with mcast.list,
-# so the LuCI checkbox list reflects the effective configuration.
-sync_flags() {
-	local mcast name key
-	mcast="$(uci -q get devdserver.settings.mcast_list)"
-	for ifname in /sys/class/net/*; do
-		name="${ifname##*/}"
-		[ "$name" = "lo" ] && continue
-		key="if_$(printf '%s' "$name" | tr -c 'A-Za-z0-9' '_')"
-		case ",${mcast}," in
-			*",${name},"*) uci -q set "devdserver.settings.${key}=1" ;;
-			*) uci -q set "devdserver.settings.${key}=0" ;;
-		esac
-	done
-	uci -q commit devdserver
-}
-
 start_service() {
-	sync_flags
 	procd_open_instance
 	procd_set_param command "$PROG"
 	procd_set_param respawn

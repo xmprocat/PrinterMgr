@@ -456,3 +456,6 @@ msgstr "选择用于获取 MAC 地址的网卡。"
 
 msgid "Auto"
 msgstr "自动"
+
+msgid "Save & Apply"
+msgstr "保存并应用"
