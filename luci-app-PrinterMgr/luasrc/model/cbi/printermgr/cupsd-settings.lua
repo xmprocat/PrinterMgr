@@ -29,13 +29,6 @@ o.datatype = "string"
 o.default = "*:631"
 o:depends("enabled", "1")
 
-o = s1:option(Flag, "browsing",
-    translate("Enable Browsing"),
-    translate("Enable network printer discovery via CUPS browsing protocol.")
-)
-o.default = 1
-o:depends("enabled", "1")
-
 o = s1:option(ListValue, "default_auth_type",
     translate("Default Auth Type"),
     translate("The default authentication type for CUPS. Basic uses username/password authentication.")
