@@ -447,3 +447,12 @@ msgstr "服务"
 
 msgid "CUPS running"
 msgstr "CUPS 运行中"
+
+msgid "Select the interfaces for mDNS multicast (multiple selection). Leave empty to use all interfaces."
+msgstr "选择参与 mDNS 多播的网卡（可多选）。不选表示使用所有网卡。"
+
+msgid "Select the interface used to obtain the MAC address."
+msgstr "选择用于获取 MAC 地址的网卡。"
+
+msgid "Auto"
+msgstr "自动"

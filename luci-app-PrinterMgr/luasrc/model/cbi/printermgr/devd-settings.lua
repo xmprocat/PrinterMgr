@@ -1,6 +1,7 @@
 -- Device discovery settings: graphical form (UCI) -> /etc/devds_info.json
 local fs = require "nixio.fs"
 local sys = require "luci.sys"
+local nixio = require "nixio"
 
 local m = Map("devdserver", translate("Device Discovery"),
     translate("Configure the mDNS device discovery service. Protocol fields are fixed; only the network parameters below are configurable. Saving regenerates /etc/devds_info.json and restarts devdserver."))
@@ -49,24 +50,43 @@ m.on_after_commit = function(self)
     sys.call("/etc/init.d/devdserver restart >/dev/null 2>&1")
 end
 
+-- Current network interfaces (exclude loopback)
+local ifaces = {}
+local ok, entries = pcall(function() return nixio.fs.dir("/sys/class/net") end)
+if ok and type(entries) == "table" then
+    for name in pairs(entries) do
+        if name ~= "lo" then
+            ifaces[#ifaces + 1] = name
+        end
+    end
+end
+table.sort(ifaces)
+
 local s = m:section(TypedSection, "devdserver", translate("Basic Settings"))
 s.anonymous = true
 s.addremove = false
 
-local o = s:option(Value, "mcast_list",
+local o = s:option(MultiValue, "mcast_list",
     translate("Multicast Interfaces"),
-    translate("Comma-separated interfaces for mDNS multicast, e.g. br-lan. Leave empty to use all interfaces."))
-o.placeholder = "br-lan"
+    translate("Select the interfaces for mDNS multicast (multiple selection). Leave empty to use all interfaces."))
+o.widget = "select"
+o.delimiter = ","
+for _, name in ipairs(ifaces) do
+    o:value(name, name)
+end
 
 o = s:option(Value, "ka_times",
     translate("Keepalive Interval (seconds)"))
 o.datatype = "uinteger"
 o.default = "3"
 
-o = s:option(Value, "mac_ifname",
+o = s:option(ListValue, "mac_ifname",
     translate("MAC Interface"),
-    translate("Interface used to obtain the MAC address, e.g. br-lan. Leave empty to use the default MAC."))
-o.placeholder = "br-lan"
+    translate("Select the interface used to obtain the MAC address."))
+o:value("", translate("Auto"))
+for _, name in ipairs(ifaces) do
+    o:value(name, name)
+end
 
 local d = s:option(DummyValue, "_services", translate("Services"))
 d.cfgvalue = function(self, section)
