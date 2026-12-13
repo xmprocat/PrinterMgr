@@ -22,6 +22,10 @@ function index()
 	-- CBI 配置页（用于显示/修改 cups-pdf 设置）
 	entry({"admin", "services", "printermgr", "cups-pdf-settings"}, cbi("printermgr/cups-pdf-settings"), _("PDF Settings"), 20).leaf = true
 
+	-- 设备发现服务配置页
+	entry({"admin", "services", "printermgr", "devd-settings"}, call("devd_settings"), _("Device Discovery"), 30).leaf = true
+	entry({"admin", "services", "printermgr", "devd-save"}, call("devd_save"))
+
 	-- 状态面板（template + ajax）
 	entry({"admin", "services", "printermgr", "status"}, template("printermgr_status"), _("Status"), 40).leaf = true
 
@@ -108,4 +112,47 @@ function act_disable()
 
 	http.prepare_content("application/json")
 	http.write_json(res)
+end
+
+-- 设备发现服务配置页
+function devd_settings()
+	local http = require "luci.http"
+	local fs = require "nixio.fs"
+	local config = fs.readfile("/etc/devds_info.json") or ""
+
+	http.prepare_content("text/html")
+	luci.template.render("printermgr/devd-settings", {
+		config = config,
+		message = nil
+	})
+end
+
+-- 保存设备发现配置
+function devd_save()
+	local http = require "luci.http"
+	local fs = require "nixio.fs"
+	local sys = require "luci.sys"
+
+	local data = http.formvalue("config") or ""
+	local tmp = "/tmp/devds_info.json.check"
+	local valid = false
+
+	if data ~= "" then
+		fs.writefile(tmp, data)
+		valid = (sys.call("jsonfilter -i " .. tmp .. " -e '@' >/dev/null 2>&1") == 0)
+		fs.remove(tmp)
+	end
+
+	if not valid then
+		http.prepare_content("text/html")
+		luci.template.render("printermgr/devd-settings", {
+			config = data,
+			message = "Invalid JSON configuration"
+		})
+		return
+	end
+
+	fs.writefile("/etc/devds_info.json", data)
+	sys.call("/etc/init.d/devdserver restart >/dev/null 2>&1")
+	http.redirect(luci.dispatcher.build_url("admin/services/printermgr/devd-settings"))
 end

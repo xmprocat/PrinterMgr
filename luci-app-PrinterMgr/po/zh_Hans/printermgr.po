@@ -414,3 +414,12 @@ msgstr "修复换行符"
 
 msgid "Try to fix various unusual line delimiters. Useful for non-Linux-generated files."
 msgstr "尝试修复各种异常行分隔符。对非 Linux 生成的文件较有用。"
+
+msgid "Device Discovery"
+msgstr "设备发现"
+
+msgid "Configuration (/etc/devds_info.json)"
+msgstr "配置 (/etc/devds_info.json)"
+
+msgid "Invalid JSON configuration"
+msgstr "JSON 配置无效"
