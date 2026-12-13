@@ -33,7 +33,6 @@ RemovePrefix $(get_uci remove_prefix)
 AnonUMask $(get_uci anon_umask)
 UserUMask $(get_uci user_umask)
 Grp $(get_uci grp)
-AllowUnsafeOptions $(get_uci allow_unsafe_options)
 
 ### Log Settings
 LogType $(get_uci log_type)

@@ -136,12 +136,6 @@ o = s_sec:option(Value, "grp",
 o.placeholder = "lp"
 o.default = "lp"
 
-o = s_sec:option(Flag, "allow_unsafe_options",
-    translate("Allow Unsafe Options"),
-    translate("Allow users to override any option including those posing SEVERE SECURITY RISKS. Enable only if you fully understand the implications.")
-)
-o.default = 0
-
 -- =================== 日志设置 ===================
 local s_log = m:section(TypedSection, "cups_pdf", translate("Logging Settings"))
 s_log.addremove = false

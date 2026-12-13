@@ -292,12 +292,6 @@ msgstr "运行组"
 msgid "System group cups-pdf runs as. Also the GID for created directories and log files."
 msgstr "cups-pdf 运行时的系统组。创建的目录和日志文件的 GID 也使用此值。"
 
-msgid "Allow Unsafe Options"
-msgstr "允许不安全选项"
-
-msgid "Allow users to override any option including those posing SEVERE SECURITY RISKS. Enable only if you fully understand the implications."
-msgstr "允许用户覆盖任何选项，包括存在严重安全风险的选项。仅在完全理解影响时启用。"
-
 msgid "Log Type"
 msgstr "日志类型"
 
