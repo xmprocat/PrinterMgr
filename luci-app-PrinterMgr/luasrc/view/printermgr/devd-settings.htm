@@ -14,9 +14,9 @@
 			<label class="cbi-value-title"><%:Multicast Interfaces%></label>
 			<div class="cbi-value-field">
 				<% for _, name in ipairs(devd_ifaces) do %>
-				<label style="display:block; line-height:1.9;">
-					<input type="checkbox" class="devd-mcast-cb" value="<%=luci.util.pcdata(name)%>"<% if devd_selected[name] then %> checked="checked"<% end %> />
-					<%=luci.util.pcdata(name)%>
+				<label style="display:flex; align-items:center; gap:8px; line-height:2; margin:0; padding:0;">
+					<input type="checkbox" class="devd-mcast-cb" value="<%=luci.util.pcdata(name)%>" style="margin:0; flex:0 0 auto;"<% if devd_selected[name] then %> checked="checked"<% end %> />
+					<span style="flex:0 0 auto;"><%=luci.util.pcdata(name)%></span>
 				</label>
 				<% end %>
 				<input type="hidden" name="mcast" id="devd-mcast-value" />
