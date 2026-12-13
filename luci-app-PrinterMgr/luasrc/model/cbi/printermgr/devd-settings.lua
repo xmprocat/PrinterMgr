@@ -50,16 +50,18 @@ m.on_after_commit = function(self)
     sys.call("/etc/init.d/devdserver restart >/dev/null 2>&1")
 end
 
--- Current network interfaces (exclude loopback)
+-- Current network interfaces (exclude loopback); nixio.fs.dir yields names
 local ifaces = {}
-local ok, entries = pcall(function() return nixio.fs.dir("/sys/class/net") end)
-if ok and type(entries) == "table" then
-    for name in pairs(entries) do
-        if name ~= "lo" then
+local seen = {}
+pcall(function()
+    for entry in nixio.fs.dir("/sys/class/net") do
+        local name = tostring(entry):match("([^/]+)$")
+        if name and name ~= "lo" and not seen[name] then
+            seen[name] = true
             ifaces[#ifaces + 1] = name
         end
     end
-end
+end)
 table.sort(ifaces)
 
 local s = m:section(TypedSection, "devdserver", translate("Basic Settings"))
