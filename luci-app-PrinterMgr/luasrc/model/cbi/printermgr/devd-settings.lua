@@ -9,6 +9,7 @@ local m = Map("devdserver", translate("Device Discovery"),
 m.on_after_commit = function(self)
     local uci = require "luci.model.uci".cursor()
     local mcast = uci:get("devdserver", "settings", "mcast_list") or ""
+    mcast = mcast:gsub("%s+", ",")
     local ka = uci:get("devdserver", "settings", "ka_times") or "3"
     local macif = uci:get("devdserver", "settings", "mac_ifname") or ""
     local hostname = sys.hostname() or "OpenWrt"
@@ -71,7 +72,6 @@ s.addremove = false
 local o = s:option(MultiValue, "mcast_list",
     translate("Multicast Interfaces"),
     translate("Select the interfaces for mDNS multicast (multiple selection). Leave empty to use all interfaces."))
-o.delimiter = ","
 for _, name in ipairs(ifaces) do
     o:value(name, name)
 end
