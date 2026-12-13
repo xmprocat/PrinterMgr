@@ -10,6 +10,13 @@ function updateStatus() {
       document.getElementById("cups_btn_enable").disabled = !!json.cupsd.running;
       document.getElementById("cups_btn_disable").disabled = !json.cupsd.running;
 
+      // Device discovery service
+      var devd = json.devdserver || {};
+      document.getElementById("devd_inst").textContent = devd.installed ? "yes" : "no";
+      document.getElementById("devd_run").textContent = devd.running ? "running" : "stopped";
+      document.getElementById("devd_btn_enable").disabled = !!devd.running;
+      document.getElementById("devd_btn_disable").disabled = !devd.running;
+
       // Show/hide "Open CUPS Web UI" button when CUPS is running
       var uiBtn = document.getElementById("cups_btn_ui");
       if (json.cupsd.running) {
@@ -70,6 +77,15 @@ window.addEventListener("load", function() {
       <button id="cups_btn_disable" class="cbi-button" onclick="doToggle('cupsd','disable')">Disable</button>
       <!-- 仅当 CUPS 正在运行时显示 -->
       <button id="cups_btn_ui" class="cbi-button" style="display:none; margin-left:6px;">Open CUPS Web UI</button>
+    </td>
+  </tr>
+  <tr>
+    <td>Device Discovery (devdserver)</td>
+    <td id="devd_inst">-</td>
+    <td id="devd_run">-</td>
+    <td>
+      <button id="devd_btn_enable" class="cbi-button cbi-button-apply" onclick="doToggle('devdserver','enable')">Enable</button>
+      <button id="devd_btn_disable" class="cbi-button" onclick="doToggle('devdserver','disable')">Disable</button>
     </td>
   </tr>
 </table>

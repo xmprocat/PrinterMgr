@@ -52,6 +52,11 @@ function act_status()
 		running   = (sys.call("pidof cupsd > /dev/null") == 0),
 		init_name = has_init("cupsd") and "cupsd" or nil
 	}
+	e.devdserver = {
+		installed = nixio.fs.access("/usr/bin/devdserver") or nixio.fs.access("/etc/init.d/devdserver") or nixio.fs.access("/etc/devds_info.json"),
+		running   = (sys.call("pidof devdserver > /dev/null") == 0),
+		init_name = has_init("devdserver") and "devdserver" or nil
+	}
 
 	http.prepare_content("application/json")
 	http.write_json(e)
@@ -68,6 +73,8 @@ function act_enable()
 
 	if svc == "cupsd" then
 		if nixio.fs.access("/etc/init.d/cupsd") then init = "cupsd" end
+	elseif svc == "devdserver" then
+		if nixio.fs.access("/etc/init.d/devdserver") then init = "devdserver" end
 	end
 
 	local res = { service = svc, ok = false, msg = "" }
@@ -99,6 +106,8 @@ function act_disable()
 
 	if svc == "cupsd" then
 		if nixio.fs.access("/etc/init.d/cupsd") then init = "cupsd" end
+	elseif svc == "devdserver" then
+		if nixio.fs.access("/etc/init.d/devdserver") then init = "devdserver" end
 	end
 
 	local res = { service = svc, ok = false, msg = "" }
