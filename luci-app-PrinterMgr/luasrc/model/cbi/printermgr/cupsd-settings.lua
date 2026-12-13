@@ -174,10 +174,4 @@ o = s5:option(Value, "allow_network",
 o.datatype = "cidr4"
 o.placeholder = translate("e.g. 192.168.1.0/24")
 
-o = s5:option(Flag, "share_printers",
-    translate("Share Printers"),
-    translate("Allow network clients to discover and print to shared printers. Disable to restrict printing to localhost only.")
-)
-o.default = 1
-
 return m

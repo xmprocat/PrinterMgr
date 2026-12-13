@@ -183,12 +183,6 @@ msgstr "允许访问 CUPS WEB 界面和提交打印作业的网段。格式：19
 msgid "e.g. 192.168.1.0/24"
 msgstr "例如 192.168.1.0/24"
 
-msgid "Share Printers"
-msgstr "共享打印机"
-
-msgid "Allow network clients to discover and print to shared printers. Disable to restrict printing to localhost only."
-msgstr "允许网络客户端发现并打印到共享打印机。关闭则仅允许本机打印。"
-
 # ---------- CUPS-PDF ----------
 msgid "PDF Settings"
 msgstr "PDF 设置"
