@@ -13,14 +13,13 @@
 		<div class="cbi-value">
 			<label class="cbi-value-title"><%:Multicast Interfaces%></label>
 			<div class="cbi-value-field">
-				<% for _, name in ipairs(devd_ifaces) do %>
-				<label style="display:flex; align-items:center; gap:8px; line-height:2; margin:0; padding:0;">
-					<input type="checkbox" class="devd-mcast-cb" value="<%=luci.util.pcdata(name)%>" style="margin:0; flex:0 0 auto;"<% if devd_selected[name] then %> checked="checked"<% end %> />
-					<span style="flex:0 0 auto;"><%=luci.util.pcdata(name)%></span>
-				</label>
-				<% end %>
+				<div style="display:flex; flex-direction:column; gap:4px;">
+					<% for _, name in ipairs(devd_ifaces) do %>
+					<label style="display:inline-flex; align-items:center; gap:6px; margin:0; padding:0; cursor:pointer; line-height:1.5;"><input type="checkbox" class="devd-mcast-cb" value="<%=luci.util.pcdata(name)%>" style="margin:0; flex:0 0 auto;"<% if devd_selected[name] then %> checked="checked"<% end %> /><span><%=luci.util.pcdata(name)%></span></label>
+					<% end %>
+				</div>
 				<input type="hidden" name="mcast" id="devd-mcast-value" />
-				<div class="cbi-value-description"><%:Select the interfaces for mDNS multicast (multiple selection). Leave empty to use all interfaces.%></div>
+				<div class="cbi-value-description" style="margin-top:6px;"><%:Select the interfaces for mDNS multicast (multiple selection). Leave empty to use all interfaces.%></div>
 			</div>
 		</div>
 
