@@ -120,6 +120,7 @@ function devd_settings()
 	local uci = require("luci.model.uci").cursor()
 	local sys = require "luci.sys"
 	local nixio = require "nixio"
+	local fs = require "nixio.fs"
 
 	local ifaces = {}
 	pcall(function()
@@ -133,6 +134,8 @@ function devd_settings()
 	table.sort(ifaces)
 
 	local mcast = uci:get("devdserver", "settings", "mcast_list") or ""
+
+	local effective = fs.readfile("/tmp/devds_info.json") or ""
 	local selected = {}
 	for token in mcast:gmatch("[^,%s]+") do
 		selected[token] = true
@@ -146,7 +149,8 @@ function devd_settings()
 		devd_macif = uci:get("devdserver", "settings", "mac_ifname") or "",
 		devd_services = (sys.call("pidof cupsd > /dev/null") == 0)
 			and "web.port = 80, cupsd.port = 631" or "web.port = 80",
-		devd_message = nil
+		devd_message = nil,
+		devd_effective = effective
 	})
 end
 

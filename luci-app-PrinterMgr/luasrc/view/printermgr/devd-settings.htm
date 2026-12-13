@@ -48,6 +48,18 @@
 			<label class="cbi-value-title"><%:Services%></label>
 			<div class="cbi-value-field"><%=luci.util.pcdata(devd_services)%></div>
 		</div>
+
+		<div class="cbi-value">
+			<label class="cbi-value-title"><%:Effective Configuration%></label>
+			<div class="cbi-value-field">
+				<% if devd_effective and devd_effective ~= "" then %>
+				<pre style="white-space:pre-wrap; word-break:break-all; background:rgba(127,127,127,0.12); padding:8px 10px; border-radius:4px; font-family:monospace; font-size:12px; line-height:1.5; margin:0;"><%=luci.util.pcdata(devd_effective)%></pre>
+				<% else %>
+				<em><%:No effective configuration available. Start devdserver first.%></em>
+				<% end %>
+				<div class="cbi-value-description"><%:Read back from /tmp/devds_info.json (effective configuration written by devdserver).%></div>
+			</div>
+		</div>
 	</fieldset>
 
 	<div class="cbi-page-actions">
