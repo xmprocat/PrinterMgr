@@ -34,6 +34,17 @@ o = s_path:option(Value, "spool",
 o.placeholder = "/var/spool/cups-pdf/SPOOL"
 o.default = "/var/spool/cups-pdf/SPOOL"
 
+o = s_path:option(DummyValue, "_export_pdfs",
+    translate("Export PDF Files"),
+    translate("Package all files under the output directory and download them as a tar.gz archive.")
+)
+o.rawhtml = true
+o.value = function(self, section)
+    return '<a class="cbi-button cbi-button-action" href="' ..
+        luci.dispatcher.build_url("admin/services/printermgr/cups-pdf-export") ..
+        '">' .. translate("Download All PDF Files") .. '</a>'
+end
+
 -- =================== 文件命名设置 ===================
 local s_name = m:section(TypedSection, "cups_pdf", translate("Filename Settings"))
 s_name.addremove = false

@@ -414,3 +414,12 @@ msgstr "暂无生效配置（devdserver 未运行或尚未生成）。"
 
 msgid "Read back from /tmp/devds_info.json (effective configuration written by devdserver)."
 msgstr "从 /tmp/devds_info.json 回读（devdserver 写入的实际生效配置）。"
+
+msgid "Export PDF Files"
+msgstr "导出 PDF 文件"
+
+msgid "Package all files under the output directory and download them as a tar.gz archive."
+msgstr "打包输出目录下的全部文件并下载为 tar.gz 压缩包。"
+
+msgid "Download All PDF Files"
+msgstr "打包下载全部 PDF"

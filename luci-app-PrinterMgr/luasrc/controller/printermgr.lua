@@ -25,6 +25,7 @@ function index()
 	-- 设备发现服务配置页
 	entry({"admin", "services", "printermgr", "devd-settings"}, call("devd_settings"), _("Device Discovery"), 30).leaf = true
 	entry({"admin", "services", "printermgr", "devd-save"}, call("devd_save"))
+entry({"admin", "services", "printermgr", "cups-pdf-export"}, call("cups_pdf_export"))
 
 	-- 状态面板（template + ajax）
 	entry({"admin", "services", "printermgr", "status"}, template("printermgr_status"), _("Status"), 40).leaf = true
@@ -231,4 +232,40 @@ function devd_save()
 	fs.writefile("/etc/devds_info.json", json)
 	sys.call("/etc/init.d/devdserver restart >/dev/null 2>&1")
 	http.redirect(luci.dispatcher.build_url("admin/services/printermgr/devd-settings"))
+end
+
+-- 打包下载 CUPS-PDF 输出目录
+function cups_pdf_export()
+	local http = require "luci.http"
+	local fs = require "nixio.fs"
+	local sys = require "luci.sys"
+
+	local dir = "/var/spool/cups-pdf"
+	local archive = "/tmp/cups-pdf-export.tar.gz"
+
+	fs.remove(archive)
+	if fs.access(dir) then
+		sys.call("tar -czf %s -C %s . 2>/dev/null" % {archive, dir})
+	end
+
+	if not fs.access(archive) then
+		http.status(404, "Not Found")
+		http.prepare_content("text/plain")
+		http.write("No files available")
+		return
+	end
+
+	http.header("Content-Type", "application/gzip")
+	http.header("Content-Disposition", 'attachment; filename="cups-pdf-files.tar.gz"')
+
+	local f = io.open(archive, "rb")
+	if f then
+		while true do
+			local chunk = f:read(65536)
+			if not chunk then break end
+			http.write(chunk)
+		end
+		f:close()
+	end
+	fs.remove(archive)
 end
