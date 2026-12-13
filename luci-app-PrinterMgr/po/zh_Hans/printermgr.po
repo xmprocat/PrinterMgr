@@ -42,12 +42,6 @@ msgstr "监听地址"
 msgid "The address and port that CUPS listens on. Use *:631 to listen on all interfaces, or localhost:631 for local only."
 msgstr "CUPS 监听的地址和端口。使用 *:631 监听所有网络接口，或 localhost:631 仅本地访问。"
 
-msgid "Default Auth Type"
-msgstr "默认认证方式"
-
-msgid "The default authentication type for CUPS. Basic uses username/password authentication."
-msgstr "CUPS 默认认证方式。Basic 为用户名/密码认证，Digest 为加密摘要认证。"
-
 msgid "Basic"
 msgstr "Basic (基本)"
 

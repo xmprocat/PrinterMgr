@@ -29,16 +29,6 @@ o.datatype = "string"
 o.default = "*:631"
 o:depends("enabled", "1")
 
-o = s1:option(ListValue, "default_auth_type",
-    translate("Default Auth Type"),
-    translate("The default authentication type for CUPS. Basic uses username/password authentication.")
-)
-o:value("Basic", translate("Basic"))
-o:value("Digest", translate("Digest"))
-o:value("Negotiate", translate("Negotiate"))
-o.default = "Basic"
-o:depends("enabled", "1")
-
 -- =================== 服务性能 ===================
 local s2 = m:section(TypedSection, "cupsd", translate("Server Performance"))
 s2.addremove = false
