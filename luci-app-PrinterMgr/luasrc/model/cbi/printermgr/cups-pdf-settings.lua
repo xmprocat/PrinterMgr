@@ -147,13 +147,6 @@ local s_log = m:section(TypedSection, "cups_pdf", translate("Logging Settings"))
 s_log.addremove = false
 s_log.anonymous = true
 
-o = s_log:option(Value, "log",
-    translate("Log Directory"),
-    translate("CUPS-PDF log directory. Set empty to disable all logging.")
-)
-o.placeholder = "/var/log/cups"
-o.default = "/var/log/cups"
-
 o = s_log:option(ListValue, "log_type",
     translate("Log Type"),
     translate("Logging verbosity. Combined by adding values: 1=Errors, 2=Status, 4=Debug. Example: 3 = Errors + Status.")

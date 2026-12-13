@@ -39,6 +39,7 @@
 */
 
 #include <time.h>
+#include <syslog.h>
 #include <errno.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -79,34 +80,26 @@ static FILE *logfp=NULL;
 **  LogType		log-mode (binary bitflags)
 */
 static void log_event(short type, const char *message, ...) {
-  time_t secs;
   int error=errno;
-  char ctype[8], *timestring;
+  int prio=LOG_INFO;
   cp_string logbuffer;
   va_list ap;
 
-  if ((logfp != NULL) && (type & Conf_LogType)) {
-    (void) time(&secs);
-    timestring=ctime(&secs);
-    timestring[strlen(timestring)-1]='\0';
+  if (!(type & Conf_LogType))
+    return;
 
-    if (type == CPERROR)
-      snprintf(ctype, 8, "ERROR");
-    else if (type == CPSTATUS)
-      snprintf(ctype, 8, "STATUS");
-    else
-      snprintf(ctype, 8, "DEBUG");
+  va_start(ap, message);
+  vsnprintf(logbuffer, BUFSIZE, message, ap);
+  va_end(ap);
 
-    va_start(ap, message);
-    vsnprintf(logbuffer, BUFSIZE, message, ap);
-    va_end(ap);
+  if (type == CPERROR)
+    prio=LOG_ERR;
+  else if (type == CPDEBUG)
+    prio=LOG_DEBUG;
 
-    fprintf(logfp,"%s  [%s] %s\n", timestring, ctype, logbuffer);
-    if ((Conf_LogType & CPDEBUG) && (type == CPERROR) && error)
-      fprintf(logfp,"%s  [DEBUG] ERRNO: %d (%s)\n", timestring, error, strerror(error));
-
-    (void) fflush(logfp);
-  }
+  syslog(LOG_LPR | prio, "%s", logbuffer);
+  if ((Conf_LogType & CPDEBUG) && (type == CPERROR) && error)
+    syslog(LOG_LPR | LOG_DEBUG, "ERRNO: %d (%s)", error, strerror(error));
 
   return;
 }
@@ -559,16 +552,7 @@ static int init(char *argv[]) {
 
   group=getgrnam(Conf_Grp);
 
-  if (strlen(Conf_Log)) {
-    if (stat(Conf_Log, &fstatus) || !S_ISDIR(fstatus.st_mode)) {
-      if (create_dir(Conf_Log, 1))
-        return 1;
-      if (chmod(Conf_Log, 0700))
-        return 1;
-    }
-    snprintf(filename, BUFSIZE, "%s/%s%s%s", Conf_Log, "cups-pdf-", getenv("PRINTER"), "_log");
-    logfp=fopen(filename, "a");
-  }
+  /* Logging is sent to syslog in log_event(); no file log is opened. */
 
   dump_configuration();
 

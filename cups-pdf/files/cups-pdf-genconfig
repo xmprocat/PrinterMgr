@@ -36,7 +36,6 @@ Grp $(get_uci grp)
 AllowUnsafeOptions $(get_uci allow_unsafe_options)
 
 ### Log Settings
-Log $(get_uci log)
 LogType $(get_uci log_type)
 
 ### PDF Conversion Settings

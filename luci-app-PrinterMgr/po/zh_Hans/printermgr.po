@@ -298,12 +298,6 @@ msgstr "允许不安全选项"
 msgid "Allow users to override any option including those posing SEVERE SECURITY RISKS. Enable only if you fully understand the implications."
 msgstr "允许用户覆盖任何选项，包括存在严重安全风险的选项。仅在完全理解影响时启用。"
 
-msgid "Log Directory"
-msgstr "日志目录"
-
-msgid "CUPS-PDF log directory. Set empty to disable all logging."
-msgstr "CUPS-PDF 日志目录。设为空则禁用全部日志。"
-
 msgid "Log Type"
 msgstr "日志类型"
 
