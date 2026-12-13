@@ -71,8 +71,6 @@ s.addremove = false
 local o = s:option(MultiValue, "mcast_list",
     translate("Multicast Interfaces"),
     translate("Select the interfaces for mDNS multicast (multiple selection). Leave empty to use all interfaces."))
-o.widget = "select"
-o.size = 6
 o.delimiter = ","
 for _, name in ipairs(ifaces) do
     o:value(name, name)
