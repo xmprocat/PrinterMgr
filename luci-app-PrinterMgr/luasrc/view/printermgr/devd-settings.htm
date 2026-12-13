@@ -13,11 +13,12 @@
 		<div class="cbi-value">
 			<label class="cbi-value-title"><%:Multicast Interfaces%></label>
 			<div class="cbi-value-field">
-				<select id="devd-mcast" multiple="multiple" size="6" class="cbi-input-select" style="height:auto; min-height:150px; min-width:260px;">
-					<% for _, name in ipairs(devd_ifaces) do %>
-					<option value="<%=luci.util.pcdata(name)%>"<% if devd_selected[name] then %> selected="selected"<% end %>><%=luci.util.pcdata(name)%></option>
-					<% end %>
-				</select>
+				<% for _, name in ipairs(devd_ifaces) do %>
+				<label style="display:block; line-height:1.9;">
+					<input type="checkbox" class="devd-mcast-cb" value="<%=luci.util.pcdata(name)%>"<% if devd_selected[name] then %> checked="checked"<% end %> />
+					<%=luci.util.pcdata(name)%>
+				</label>
+				<% end %>
 				<input type="hidden" name="mcast" id="devd-mcast-value" />
 				<div class="cbi-value-description"><%:Select the interfaces for mDNS multicast (multiple selection). Leave empty to use all interfaces.%></div>
 			</div>
@@ -56,11 +57,11 @@
 
 <script type="text/javascript"><!--
 document.getElementById('devd-form').addEventListener('submit', function() {
-	var sel = document.getElementById('devd-mcast');
+	var cbs = document.querySelectorAll('.devd-mcast-cb');
 	var vals = [];
-	for (var i = 0; i < sel.options.length; i++)
-		if (sel.options[i].selected)
-			vals.push(sel.options[i].value);
+	for (var i = 0; i < cbs.length; i++)
+		if (cbs[i].checked)
+			vals.push(cbs[i].value);
 	document.getElementById('devd-mcast-value').value = vals.join(',');
 });
 //-->
